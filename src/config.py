@@ -76,11 +76,15 @@ class TargetsConfig(_Section):
     baseline_window: int = Field(gt=0)
     min_periods: int = Field(gt=0)
     spike_threshold: float = Field(gt=1.0)
+    threshold_candidates: list[float]
+    spike_rate_range: tuple[float, float]
 
     @model_validator(mode="after")
     def _window(self) -> TargetsConfig:
         if self.min_periods > self.baseline_window:
             raise ValueError("min_periods cannot exceed baseline_window")
+        if self.spike_threshold not in self.threshold_candidates:
+            raise ValueError("spike_threshold must be one of threshold_candidates")
         return self
 
 

@@ -27,11 +27,13 @@ def _todo(task: str) -> Callable[[Config], None]:
 
 def _data(cfg: Config) -> None:
     # Imported inside the step so `--steps drift` doesn't pay for loading data libraries.
-    from src.data import load, profile
+    from src.data import clean, load, profile
+    from src.features import targets
 
     load.run(cfg)
     profile.run(cfg)
-    # T3 adds: clean.run(cfg)
+    clean.run(cfg)
+    targets.run(cfg)  # spike-rate table used to choose the threshold
 
 
 # Order matters: "all" runs them top to bottom.

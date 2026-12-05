@@ -18,9 +18,9 @@ Update the checkbox and add a one-line note when done. Log decisions in `reports
 - **Accept:** profile shows date range ends 2026-06-12, item list, missingness table; selection justified.
 
 ### T3 · Clean + targets (Day 2)
-- [ ] `src/data/clean.py`: trading-day index, ≤ 2-day ffill with `is_imputed`, outlier fix log.
-- [ ] Targets `y_ratio`, `y_spike` (`docs/03`); positive-rate table for thresholds 1.2/1.3/1.5 per item; choose threshold.
-- [ ] Split assignment with embargo (`docs/02`).
+- [x] `src/data/clean.py`: trading-day index, ≤ 2-day ffill with `is_imputed`, outlier fix log. — 13,662 rows, 3 outliers fixed, 195 imputed days.
+- [x] Targets `y_ratio`, `y_spike` (`docs/03`); positive-rate table for thresholds 1.2/1.3/1.5 per item; choose threshold. — `src/features/targets.py`; threshold 1.50 (17.2% train).
+- [x] Split assignment with embargo (`docs/02`). — 60 embargo rows; 12 new tests (35 total).
 - **Accept:** tests for target correctness + embargo pass; spike rate 8–20% overall at chosen threshold (or justified).
 
 ### T4 · Features (Day 3)
