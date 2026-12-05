@@ -1,0 +1,58 @@
+# Every command the project needs, in one place. Run `make help` to list them.
+# Uses .venv/bin/python if a virtualenv exists, otherwise whatever `python` is on PATH (e.g. in CI).
+
+VENV := .venv
+PY   := $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python)
+
+.PHONY: help venv setup data features train evaluate explain drift all app api test lint format clean
+
+help:  ## list targets
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+
+venv:  ## create .venv with Python 3.11
+	python3.11 -m venv $(VENV)
+
+setup:  ## install dependencies
+	$(PY) -m pip install --upgrade pip
+	$(PY) -m pip install -r requirements.txt
+
+data:  ## load + clean -> data/interim
+	$(PY) -m src.pipeline --steps data
+
+features:  ## -> data/processed/features.parquet
+	$(PY) -m src.pipeline --steps features
+
+train:  ## EBM + baselines -> models/, logged to MLflow
+	$(PY) -m src.pipeline --steps train
+
+evaluate:  ## metrics + plots -> reports/
+	$(PY) -m src.pipeline --steps evaluate
+
+explain:  ## XAI outputs -> reports/figures, reports/xai
+	$(PY) -m src.pipeline --steps explain
+
+drift:  ## Evidently -> reports/drift.html
+	$(PY) -m src.pipeline --steps drift
+
+all:  ## data -> features -> train -> evaluate -> explain -> drift
+	$(PY) -m src.pipeline --steps all
+
+app:  ## Streamlit UI on :8501
+	$(PY) -m streamlit run src/app/streamlit_app.py
+
+api:  ## FastAPI on :8000
+	$(PY) -m uvicorn src.api.main:app --reload
+
+test:  ## run unit tests
+	$(PY) -m pytest -q
+
+lint:  ## ruff check
+	$(PY) -m ruff check .
+
+format:  ## ruff auto-fix + format
+	$(PY) -m ruff check --fix .
+	$(PY) -m ruff format .
+
+clean:  ## remove regenerated files (keeps raw data + committed models)
+	rm -rf data/interim/*.parquet data/processed/*.parquet .pytest_cache .ruff_cache
+	find . -name __pycache__ -type d -prune -exec rm -rf {} +

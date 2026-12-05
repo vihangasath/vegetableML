@@ -1,0 +1,66 @@
+# Copy to config.yaml. Single source of truth for every tunable (see CLAUDE.md).
+seed: 42
+
+data:
+  raw_path: data/raw/vegetables.srilanka.rda
+  market_target: Dambulla
+  type_target: Wholesale
+  items: []                 # filled in task T2 after data profiling, e.g. [Beans, Carrot, Tomato, Cabbage, Green Chilli]
+  min_coverage: 0.85        # share of non-missing trading days 2019-2026 required to keep an item
+  max_ffill_days: 2
+  outlier_factor: 3.0
+
+splits:
+  train_start: 2016-08-01
+  train_end: 2025-05-31
+  calib_start: 2025-06-01
+  calib_end: 2025-11-30
+  test_start: 2025-12-01
+  test_end: 2026-06-12
+
+targets:
+  horizon: 5                # trading days (~1 week) - confirm from data profile
+  baseline_window: 20       # trading days for trailing median
+  min_periods: 15
+  spike_threshold: 1.30     # choose in T3 from positive-rate table
+
+features:
+  use_weather: false        # ONLY set true after lecturer confirms one-time historical download is allowed
+  weather_path: data/external/weather_daily.csv
+  price_lags: [0, 1, 2, 5, 10, 20]
+  return_windows: [1, 5, 10, 20]
+  vol_windows: [10, 20]
+
+cv:
+  n_folds: 5
+  fold_months: 6
+  embargo: 5                # = horizon
+
+ebm:
+  interactions: 10
+  max_bins: 256
+  learning_rate: 0.01
+  max_rounds: 5000
+  early_stopping_rounds: 100
+  min_samples_leaf: 4
+  outer_bags: 8
+  inner_bags: 0
+  random_state: 42
+  use_sample_weight: true
+
+conformal:
+  alphas: [0.2, 0.1]        # 80% and 90% intervals
+  adaptive_gamma: 0.005     # ACI step size
+
+ui:
+  risk_bands: {low: 0.2, high: 0.5}
+
+gate:
+  min_prauc_gain_over_naive: 0.0
+  max_mase: 1.0
+  min_calib_coverage_80: 0.70
+
+mlflow:
+  tracking_uri: mlruns
+  experiment_cv: veg-spike-cv
+  experiment_final: veg-spike-final
