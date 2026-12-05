@@ -25,9 +25,18 @@ def _todo(task: str) -> Callable[[Config], None]:
     return step
 
 
+def _data(cfg: Config) -> None:
+    # Imported inside the step so `--steps drift` doesn't pay for loading data libraries.
+    from src.data import load, profile
+
+    load.run(cfg)
+    profile.run(cfg)
+    # T3 adds: clean.run(cfg)
+
+
 # Order matters: "all" runs them top to bottom.
 STEPS: dict[str, Callable[[Config], None]] = {
-    "data": _todo("T2/T3"),
+    "data": _data,
     "features": _todo("T4"),
     "train": _todo("T5/T6/T7"),
     "evaluate": _todo("T9"),

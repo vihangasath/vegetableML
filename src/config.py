@@ -38,7 +38,10 @@ class DataConfig(_Section):
     market_target: str
     type_target: str
     items: list[str] = Field(default_factory=list)
+    candidate_items: list[str]
+    coverage_start: date
     min_coverage: float = Field(ge=0, le=1)
+    max_items: int = Field(gt=0)
     max_ffill_days: int = Field(ge=0)
     outlier_factor: float = Field(gt=1)
 

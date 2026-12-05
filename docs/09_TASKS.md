@@ -8,13 +8,13 @@ Update the checkbox and add a one-line note when done. Log decisions in `reports
 ### T1 · Scaffold (Day 1)
 - [x] Create the repo layout from `CLAUDE.md`, `config.yaml`, `Makefile`, `requirements.txt`, `.gitignore`, empty modules, `tests/`. — done 2026-12-06; stubs name the task that fills them.
 - [x] `src/config.py` loads `config.yaml` (dataclass/pydantic), single source of truth. — pydantic, frozen, validates split order + embargo ≥ horizon; 14 tests.
-- [x] CI workflow `ci.yml` with ruff + pytest (passing on an empty test). — green locally; pending first GitHub Actions run.
+- [x] CI workflow `ci.yml` with ruff + pytest (passing on an empty test). — green locally and on GitHub Actions (run 47558352321).
 - **Accept:** `make setup && make test` green locally and on GitHub Actions.
 
 ### T2 · Load + profile data (Day 1–2)
-- [ ] `src/data/load.py` reads `data/raw/vegetables.srilanka.rda` via pyreadr, checks SHA-256 from `data/raw/SOURCE.md`.
-- [ ] `reports/data_profile.md` + per-item plots (see `docs/02`).
-- [ ] Select 4–6 local vegetables (≥ 85% coverage 2019–2026); record in DECISIONS.md.
+- [x] `src/data/load.py` reads `data/raw/vegetables.srilanka.rda` via pyreadr, checks SHA-256 from `data/raw/SOURCE.md`. — hard error on mismatch; tested.
+- [x] `reports/data_profile.md` + per-item plots (see `docs/02`). — `src/data/profile.py`, 15 plots in `reports/figures/profile/`.
+- [x] Select 4–6 local vegetables (≥ 85% coverage 2019–2026); record in DECISIONS.md. — Brinjal, Tomato, Cabbage, Beans, Pumpkin, Carrot.
 - **Accept:** profile shows date range ends 2026-06-12, item list, missingness table; selection justified.
 
 ### T3 · Clean + targets (Day 2)

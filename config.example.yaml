@@ -6,7 +6,11 @@ data:
   market_target: Dambulla
   type_target: Wholesale
   items: []                 # filled in task T2 after data profiling, e.g. [Beans, Carrot, Tomato, Cabbage, Green Chilli]
-  min_coverage: 0.85        # share of non-missing trading days 2019-2026 required to keep an item
+  # Locally grown candidates (docs/01). Imported items are excluded: import policy drives their price.
+  candidate_items: [Beans, Carrot, Tomato, Cabbage, Green Chilli, Snake gourd, Brinjal, Pumpkin]
+  coverage_start: 2019-01-01  # coverage is measured from here to the end of the data
+  min_coverage: 0.85        # share of non-missing trading days required to keep an item
+  max_items: 6
   max_ffill_days: 2
   outlier_factor: 3.0
 
