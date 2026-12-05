@@ -36,6 +36,13 @@ features:
   price_lags: [0, 1, 2, 5, 10, 20]
   return_windows: [1, 5, 10, 20]
   vol_windows: [10, 20]
+  upcountry_items: [Beans, Carrot, Cabbage, Leeks]   # hill-country crops (group C basket)
+  rolling_min_frac: 0.75    # rolling stats need >= 75% of the window observed, else NaN
+  calendar:
+    new_year_window: ["04-01", "04-20"]    # Sinhala & Tamil New Year buying season (MM-DD)
+    xmas_window: ["12-15", "01-05"]        # Christmas - New Year (wraps the year end)
+    festival_half_width_days: 3            # Vesak / Deepavali "week" = holiday +/- 3 days
+  ditwah_window: [2025-11-27, 2026-01-31]  # stress-test slice only, NOT a model feature
 
 cv:
   n_folds: 5

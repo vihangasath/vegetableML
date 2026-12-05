@@ -24,9 +24,9 @@ Update the checkbox and add a one-line note when done. Log decisions in `reports
 - **Accept:** tests for target correctness + embargo pass; spike rate 8–20% overall at chosen threshold (or justified).
 
 ### T4 · Features (Day 3)
-- [ ] Groups A–E (+F only if `use_weather: true`) in `src/features/`.
-- [ ] `reports/feature_dictionary.md`.
-- [ ] Leakage tests (`docs/03`).
+- [x] Groups A–E (+F only if `use_weather: true`) in `src/features/`. — 33 features, `build.py` + `calendar.py`.
+- [x] `reports/feature_dictionary.md`. — generated from the feature registry.
+- [x] Leakage tests (`docs/03`). — future-scramble, label, spike-recency, basket tests; 43 total.
 - **Accept:** `make features` writes `features.parquet`; all leakage tests pass.
 
 ### T5 · Baselines + CV framework (Day 4)

@@ -36,10 +36,16 @@ def _data(cfg: Config) -> None:
     targets.run(cfg)  # spike-rate table used to choose the threshold
 
 
+def _features(cfg: Config) -> None:
+    from src.features import build
+
+    build.run(cfg)
+
+
 # Order matters: "all" runs them top to bottom.
 STEPS: dict[str, Callable[[Config], None]] = {
     "data": _data,
-    "features": _todo("T4"),
+    "features": _features,
     "train": _todo("T5/T6/T7"),
     "evaluate": _todo("T9"),
     "explain": _todo("T8"),

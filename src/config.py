@@ -88,12 +88,22 @@ class TargetsConfig(_Section):
         return self
 
 
+class CalendarConfig(_Section):
+    new_year_window: tuple[str, str]
+    xmas_window: tuple[str, str]
+    festival_half_width_days: int = Field(ge=0)
+
+
 class FeaturesConfig(_Section):
     use_weather: bool = False
     weather_path: Path
     price_lags: list[int]
     return_windows: list[int]
     vol_windows: list[int]
+    upcountry_items: list[str]
+    rolling_min_frac: float = Field(gt=0, le=1)
+    calendar: CalendarConfig
+    ditwah_window: tuple[date, date]
 
 
 class CVConfig(_Section):

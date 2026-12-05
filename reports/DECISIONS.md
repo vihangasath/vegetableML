@@ -20,3 +20,10 @@ One entry per non-obvious choice: date, decision, reason. Cited in the report an
 | 2026-12-06 | Outlier fix uses the next day's price (mild look-ahead) | Only 3 values fixed (1 in the target series: Carrot 2024-07-11, 365→68→210). Standard data-entry cleaning; documented as a limitation rather than skipped |
 | 2026-12-06 | Embargo defined by label date: row t in a block is embargoed if t+h trading days falls after the block end | Equals the last h=5 trading days per boundary (60 rows); tested in `tests/test_targets.py` |
 | 2026-12-06 | Targets/splits live in `src/features/targets.py` (not `build.py`) | Keeps leakage-critical label code small and separately tested; `build.py` (T4) imports it |
+| 2026-12-06 | 33 features in groups A–E (`reports/feature_dictionary.md`); group F weather off | Matches docs/03; weather stays gated (CLAUDE.md constraint 4) |
+| 2026-12-06 | Added `days_to_next_poya` and `monsoon_period` (beyond docs/03 list) | Poya days are meat-free days that raise vegetable demand; monsoon periods (NEM/FIM/SWM/SIM) drive supply better than the 2-level Maha/Yala split. Both offline + known in advance |
+| 2026-12-06 | `post_ditwah` kept as a slice flag, not a feature | It is 0 for every Train row, so a model cannot learn from it; using it would only encode "this is the test period" |
+| 2026-12-06 | `days_since_last_spike` built from labels shifted forward by h | Label at s needs p_(s+h), so it is only known at s+h; tested in `tests/test_features.py` |
+| 2026-12-06 | Rolling statistics need ≥ 75% of the window observed (`features.rolling_min_frac`) | Avoids volatility/z-scores computed from 2–3 prices after long gaps |
+| 2026-12-06 | Basket features exclude the item itself | Otherwise the basket partly copies the item's own `r_lag_0`; tested |
+| 2026-12-06 | Leakage audit: future-scramble test + univariate AUC smell test | Scrambling all prices after t0 leaves all features ≤ t0 identical; planted centred-window leak is caught. Max single-feature Train ROC-AUC = 0.856 (`r_lag_0`), plausible persistence, not a leak |
