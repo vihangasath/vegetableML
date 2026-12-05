@@ -94,7 +94,7 @@ STEPS: list[dict] = [
         "hypothesis": "Constrain only the spike model: a guaranteed 'higher today -> higher risk' curve is "
         "easier to trust and explain, at no accuracy cost.",
         "change": {"monotone_clf": {"r_lag_0": 1}},
-        "interpretation": "",
+        "interpretation": "Kept: classifier PR-AUC within tolerance (-0.0008), regressor untouched. The spike model's r_lag_0 curve is now guaranteed non-decreasing, which removes the sparse-tail dip and makes the 'price already high' explanation consistent everywhere.",
     },
 ]
 
@@ -230,7 +230,11 @@ def write(cfg: Config, table: pd.DataFrame, final_change: dict) -> None:
             f"Brier {p['clf_brier']:.4f} → {r['clf_brier']:.4f}; "
             f"MAE {p['reg_mae_ratio']:.4f} → {r['reg_mae_ratio']:.4f}",
             f"- **Decision:** {'KEPT' if r['kept'] else 'REVERTED'}",
-            *([f"- **Interpretation:** {step['interpretation']}"] if step.get("interpretation") else []),
+            *(
+                [f"- **Interpretation:** {step['interpretation']}"]
+                if step.get("interpretation")
+                else []
+            ),
             "",
         ]
     cfg.path("reports/xai/improvement_log.md").write_text("\n".join(log), "utf-8")

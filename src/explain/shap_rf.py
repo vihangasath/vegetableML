@@ -9,6 +9,8 @@ Key contrast for the report/viva:
 
 from __future__ import annotations
 
+import json
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -71,7 +73,13 @@ def run(cfg: Config) -> dict:
     ebm_feat = ebm_feature_importance(ebm_imp)
     top = list(dict.fromkeys(ebm_feat.head(10).index.tolist() + imp["feature"].head(10).tolist()))
     shap_s = imp.set_index("feature")["mean_abs_shap"]
+    # Two views: agreement over ALL features (broad ranking) and within the joint top features
+    # (fine ordering, where correlated features make SHAP's credit split differ from EBM's).
+    rho_all = spearmanr(ebm_feat, shap_s.reindex(ebm_feat.index).fillna(0)).statistic
     rho = spearmanr(ebm_feat.reindex(top).fillna(0), shap_s.reindex(top).fillna(0)).statistic
+    pd.DataFrame({"ebm": ebm_feat, "shap_rf": shap_s.reindex(ebm_feat.index)}).to_csv(
+        xai / "ebm_vs_shap_importance.csv"
+    )
 
     fig, axes = plt.subplots(1, 2, figsize=(11, 5))
     for ax, s, title, color in [
@@ -82,7 +90,10 @@ def run(cfg: Config) -> dict:
         ax.barh(s.index, s.to_numpy(), color=color)
         ax.set(title=title, xlabel="mean |contribution|")
         ax.grid(alpha=0.3, axis="x")
-    fig.suptitle(f"Feature importance: EBM vs SHAP on RF (Spearman rho top features = {rho:.2f})")
+    fig.suptitle(
+        f"Feature importance: EBM vs SHAP on RF - Spearman rho all features {rho_all:.2f}, "
+        f"within joint top features {rho:.2f}"
+    )
     fig.tight_layout()
     fig.savefig(cfg.path("reports/figures/xai_ebm_vs_shap.png"), dpi=120)
     plt.close(fig)
@@ -109,6 +120,11 @@ def run(cfg: Config) -> dict:
     fig.tight_layout()
     fig.savefig(cfg.path("reports/figures/xai_shap_rf_summary.png"), dpi=120)
     plt.close(fig)
-    result = {"spearman_rho_top_features": float(rho), "n_compared": len(top)}
-    print(f"[explain] SHAP on RF done; Spearman rho vs EBM = {rho:.2f}")
+    result = {
+        "spearman_rho_all_features": float(rho_all),
+        "spearman_rho_top_features": float(rho),
+        "n_top_compared": len(top),
+    }
+    (xai / "ebm_vs_shap.json").write_text(json.dumps(result, indent=2), "utf-8")
+    print(f"[explain] SHAP on RF: Spearman rho vs EBM all={rho_all:.2f}, top={rho:.2f}")
     return result

@@ -1,0 +1,43 @@
+term,importance,kind
+r_lag_0,0.461485537653306,main
+max_ratio_20 & retail_margin,0.4301000663150907,interaction
+retail_margin,0.30135782260642463,main
+spread_pettah,0.29571234677814606,main
+r_lag_1,0.2865642217903637,main
+z_20,0.2538049238004033,main
+max_ratio_20,0.22529880034030547,main
+min_ratio_20,0.21913140995261765,main
+ret_5,0.21707914664646208,main
+max_ratio_20 & days_since_last_spike,0.18530347446258158,interaction
+days_since_last_spike & retail_margin,0.17883919916352586,interaction
+ret_10,0.17406646633690642,main
+ret_20 & item,0.16441474400243147,interaction
+days_since_last_spike & item,0.1544026192415508,interaction
+basket_ratio,0.15036803532416965,main
+month,0.14372275731754444,main
+upcountry_basket_ratio & item,0.14013458313409752,interaction
+r_lag_2,0.1387542719611308,main
+item,0.13609833844629454,main
+ret_5 & monsoon_period,0.12394309395033813,interaction
+upcountry_basket_ratio,0.12284660062714367,main
+vol_10,0.11739777230166615,main
+vol_20,0.11510583664344634,main
+ret_20,0.11069860170116877,main
+days_since_last_spike,0.11061446800720172,main
+r_lag_20 & item,0.0938598151813593,interaction
+r_lag_5,0.08869913826880609,main
+retail_margin_chg5,0.08317849196137243,main
+retail_margin_chg5 & monsoon_period,0.072906876919951,interaction
+spread_pettah_chg5,0.07084199458255017,main
+days_since_last_holiday & is_festival_window,0.06904834084792133,interaction
+monsoon_period,0.06733370171425679,main
+r_lag_10,0.05820270260935279,main
+r_lag_20,0.055599559532810885,main
+ret_1,0.04971618638561126,main
+season,0.040648238241419755,main
+days_to_next_poya,0.038449828790425945,main
+days_to_next_holiday,0.03790053261188903,main
+days_since_last_holiday,0.01513571259954192,main
+is_imputed_recent,0.006871339640197669,main
+dow,0.005548669285274515,main
+is_festival_window,0.00011370525627925905,main

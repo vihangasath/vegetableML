@@ -170,8 +170,9 @@ class GateConfig(_Section):
 
 
 class MonitoringConfig(_Section):
-    drift_share: float = Field(gt=0, le=1)
+    drift_quantile: float = Field(gt=0, lt=1)
     coverage_drop: float = Field(ge=0, le=1)
+    pr_auc_margin: float = Field(ge=0)
 
 
 class MLflowConfig(_Section):

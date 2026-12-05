@@ -1,6 +1,6 @@
 # Copy to config.yaml. Single source of truth for every tunable (see CLAUDE.md).
 seed: 42
-model_version: v1        # v1 = all features; v2 = after explanation-driven loop (T8)
+model_version: v2        # v1 = all features; v2 = after explanation-driven loop (T8)
 
 data:
   raw_path: data/raw/vegetables.srilanka.rda
@@ -76,8 +76,8 @@ ebm:
     learning_rate: [0.01, 0.03]
     min_samples_leaf: [4, 10]
   tune_outer_bags: 4        # fewer bags while tuning (speed); final models use outer_bags
-  exclude_features: []      # v2: terms pruned by the explanation-driven loop (T8)
-  monotone_clf: {}          # v2: {feature: +1 | -1} monotone constraints, spike classifier only (T8)
+  exclude_features: [week_of_year]   # v2: see reports/xai/improvement_log.md
+  monotone_clf: {r_lag_0: 1}         # v2: spike risk non-decreasing in today's price ratio
 
 conformal:
   alphas: [0.2, 0.1]        # 80% and 90% intervals
@@ -92,8 +92,9 @@ gate:
   min_calib_coverage_80: 0.70
 
 monitoring:                 # retraining policy (docs/07 section 7)
-  drift_share: 0.30         # retrain if > 30% of features drift
+  drift_quantile: 0.95      # retrain if a month's drift score > 95th pct of Train months (empirical null)
   coverage_drop: 0.10       # ... or rolling 60-day 80% coverage < 70%
+  pr_auc_margin: 0.02       # ... or rolling EBM PR-AUC < naive PR-AUC - margin
 
 mlflow:
   tracking_uri: mlflow.db   # SQLite file (registry needs a database backend)

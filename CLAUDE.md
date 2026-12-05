@@ -93,6 +93,15 @@ veg-price-spike/
 └── tests/
 ```
 
+Added during implementation (beyond the target layout above):
+`src/data/profile.py` (T2 data profile), `src/features/targets.py` (labels, splits, embargo),
+`src/models/base.py` (common model interface), `src/models/train.py` (CV + final fits + registry),
+`src/tracking.py` (MLflow on SQLite `mlflow.db`), `src/serving.py` (shared API/UI inference),
+`src/explain/improve.py` (v1 → v2 loop, `make improve`), `src/evaluation/model_card.py`,
+`requirements-serve.txt` (+ identical `src/app/requirements.txt` for Streamlit Cloud).
+Decision thresholds come from walk-forward out-of-fold predictions, not Calibration — see
+`reports/DECISIONS.md`.
+
 ## Commands (keep these working)
 
 ```bash

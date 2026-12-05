@@ -30,57 +30,57 @@ Update the checkbox and add a one-line note when done. Log decisions in `reports
 - **Accept:** `make features` writes `features.parquet`; all leakage tests pass.
 
 ### T5 · Baselines + CV framework (Day 4)
-- [ ] `src/evaluation/cv.py` walk-forward with embargo, date-grouped folds.
-- [ ] `src/evaluation/metrics.py` implementing every metric in `docs/05`.
-- [ ] Naive, seasonal naive, logistic, linear/ridge, SVM, RF baselines with MLflow logging.
+- [x] `src/evaluation/cv.py` walk-forward with embargo, date-grouped folds. — 5 × 7-month folds (2022-07 → 2025-05).
+- [x] `src/evaluation/metrics.py` implementing every metric in `docs/05`.
+- [x] Naive, seasonal naive, logistic, linear/ridge, SVM, RF baselines with MLflow logging. — SQLite tracking.
 - **Accept:** `reports/tables/cv_classification.md` and `cv_regression.md` exist for baselines.
 
 ### T6 · EBM v1 (Day 5–6)
-- [ ] `src/models/ebm.py`: classifier + regressor, small tuning grid on CV, MLflow logging.
-- [ ] Threshold selection on Calibration.
+- [x] `src/models/ebm.py`: classifier + regressor, small tuning grid on CV, MLflow logging. — v1 CV PR-AUC 0.616.
+- [x] Threshold selection on Calibration. — moved to walk-forward OOF (calm Calibration block, see DECISIONS); calib threshold kept as sensitivity.
 - **Accept:** EBM rows added to CV tables; EBM PR-AUC > naive persistence.
 
 ### T7 · Conformal intervals (Day 6)
-- [ ] `src/models/conformal.py`: manual split-conformal + MAPIE version (if API works) + ACI on Test.
+- [x] `src/models/conformal.py`: manual split-conformal + MAPIE version (if API works) + ACI on Test. — MAPIE q identical to manual; holdout coverage 0.79/0.88.
 - **Accept:** Calibration-holdout coverage within ±7 pts of target at 80% and 90%.
 
 ### T8 · XAI + improvement loop → EBM v2 (Day 7–8)
-- [ ] Global/local/interaction explanations, SHAP on RF (`docs/06` A–C).
-- [ ] Run the improvement checklist (`docs/06` D); log in `reports/xai/improvement_log.md`.
-- [ ] `reports/tables/ebm_v1_vs_v2.md`.
+- [x] Global/local/interaction explanations, SHAP on RF (`docs/06` A–C).
+- [x] Run the improvement checklist (`docs/06` D); log in `reports/xai/improvement_log.md`. — 6 steps, 2 kept.
+- [x] `reports/tables/ebm_v1_vs_v2.md`. — v2: −week_of_year, monotone r_lag_0 (clf).
 - **Accept:** ≥ 3 documented observations → changes with before/after CV metrics; v2 frozen.
 
 ## Week 2 — Final evaluation, deployment, MLOps, report
 
 ### T9 · Final test evaluation (Day 9)
-- [ ] Fit final models (Train), conformalize (Calibration), evaluate once on Test.
-- [ ] All Test tables + figures from `docs/05`, bootstrap CIs, Ditwah slice, per-item table.
-- [ ] `reports/predictions_test.parquet` (item, date, actual, preds, intervals, probability, top-3 contributions).
+- [x] Fit final models (Train), conformalize (Calibration), evaluate once on Test. — Test EBM PR-AUC 0.672.
+- [x] All Test tables + figures from `docs/05`, bootstrap CIs, Ditwah slice, per-item table.
+- [x] `reports/predictions_test.parquet` (item, date, actual, preds, intervals, probability, top-3 contributions).
 - **Accept:** `make evaluate` regenerates every Test number; `metrics.json` complete.
 
 ### T10 · API (Day 10)
-- [ ] FastAPI endpoints from `docs/08` with pydantic schemas + tests (`TestClient`).
+- [x] FastAPI endpoints from `docs/08` with pydantic schemas + tests (`TestClient`). — 9 API tests.
 - **Accept:** `make api`, `/docs` works, tests green.
 
 ### T11 · Streamlit UI (Day 10–11)
-- [ ] Six pages from `docs/08`.
+- [x] Six pages from `docs/08`. — headless AppTest covers every page × item.
 - **Accept:** runs locally with `make app`; every page renders for every selected vegetable in Test.
 
 ### T12 · MLOps wiring (Day 11–12)
-- [ ] `src/pipeline.py` + `make all`; MLflow registry for final models.
-- [ ] `train.yml` workflow with evaluation gate + artifacts; Dockerfile + compose.
-- [ ] Evidently drift report + retraining-policy simulation (`docs/07` §6–7).
-- [ ] Deploy Streamlit (Community Cloud or HF Spaces); add URL to README.
+- [x] `src/pipeline.py` + `make all`; MLflow registry for final models. — alias `production`.
+- [x] `train.yml` workflow with evaluation gate + artifacts; Dockerfile + compose. — run train.yml once from the Actions tab.
+- [x] Evidently drift report + retraining-policy simulation (`docs/07` §6–7). — empirical-null drift limit.
+- [ ] Deploy Streamlit (Community Cloud or HF Spaces); add URL to README. — **student action**: needs your account (entry file `src/app/streamlit_app.py`; it picks up `src/app/requirements.txt` (slim serving deps)).
 - **Accept:** green `train.yml` run on GitHub; `docker compose up` serves API + UI; public app URL works.
 
 ### T13 · Documentation (Day 13)
-- [ ] README (quickstart, architecture Mermaid diagram, screenshots, results summary, data credit/licence).
-- [ ] `reports/model_card.md`.
-- [ ] Report draft sections: problem, data, method (EBM + conformal theory), experiments, results, XAI, MLOps, limitations.
+- [x] README (quickstart, architecture Mermaid diagram, screenshots, results summary, data credit/licence). — screenshots: add after deploying.
+- [x] `reports/model_card.md`. — generated by `make drift`.
+- [ ] Report draft sections: problem, data, method (EBM + conformal theory), experiments, results, XAI, MLOps, limitations. — **student**: write from README, DECISIONS.md, tables, `docs/10`.
 - **Accept:** a fresh clone + `make setup && make all && make app` works following README only.
 
 ### T14 · Viva prep (Day 14)
-- [ ] Demo script: GitHub Actions run → MLflow UI → docker compose → UI walk-through (forecast, why, what-if) → drift report.
+- [x] Demo script: GitHub Actions run → MLflow UI → docker compose → UI walk-through (forecast, why, what-if) → drift report. — `docs/11_VIVA_DEMO.md`.
 - [ ] Rehearse `docs/10_VIVA_NOTES.md` Q&A.
 - **Accept:** demo runs end-to-end in < 10 minutes without editing code.
 

@@ -5,7 +5,7 @@ All endpoints answer from frozen artifacts (models/ + reports/); nothing is fetc
 
 from __future__ import annotations
 
-from datetime import date
+import datetime as dt
 from functools import lru_cache
 from typing import Literal
 
@@ -32,7 +32,7 @@ def get_predictor() -> Predictor:
 
 class Query(BaseModel):
     item: str = Field(examples=["Beans"])
-    date: date = Field(examples=["2026-01-05"])
+    date: dt.date = Field(examples=["2026-01-05"])
 
 
 class ExplainQuery(Query):

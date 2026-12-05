@@ -457,7 +457,14 @@ def register_models(cfg: Config, ml) -> None:
         name = f"veg_spike_ebm_{task}"
         try:
             model = load(cfg.path(f"models/ebm_{task}.pkl"))
-            info = ml.sklearn.log_model(model.model, name=f"ebm_{task}", registered_model_name=name)
+            cls = type(model.model)
+            # MLflow 3 saves sklearn models with skops (safe format): declare the EBM class trusted.
+            info = ml.sklearn.log_model(
+                model.model,
+                name=f"ebm_{task}",
+                registered_model_name=name,
+                skops_trusted_types=[f"{cls.__module__}.{cls.__qualname__}"],
+            )
             version = info.registered_model_version
             client.set_registered_model_alias(name, "production", version)
             client.set_model_version_tag(name, version, "model_version", cfg.model_version)

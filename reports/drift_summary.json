@@ -1,0 +1,47 @@
+{
+  "drift_share": 0.71875,
+  "n_drifted": 23,
+  "n_columns": 32,
+  "monitored_drift_share": 0.8260869565217391,
+  "n_monitored": 23,
+  "drifted_columns": {
+    "r_lag_0": "Wasserstein distance (normed): 0.127",
+    "r_lag_1": "Wasserstein distance (normed): 0.132",
+    "r_lag_2": "Wasserstein distance (normed): 0.132",
+    "r_lag_5": "Wasserstein distance (normed): 0.116",
+    "r_lag_10": "Wasserstein distance (normed): 0.130",
+    "r_lag_20": "Wasserstein distance (normed): 0.125",
+    "ret_5": "Wasserstein distance (normed): 0.115",
+    "ret_10": "Wasserstein distance (normed): 0.112",
+    "ret_20": "Wasserstein distance (normed): 0.153",
+    "vol_10": "Wasserstein distance (normed): 0.142",
+    "vol_20": "Wasserstein distance (normed): 0.223",
+    "max_ratio_20": "Wasserstein distance (normed): 0.270",
+    "min_ratio_20": "Wasserstein distance (normed): 0.181",
+    "days_since_last_spike": "Wasserstein distance (normed): 0.314",
+    "retail_margin": "Wasserstein distance (normed): 0.313",
+    "spread_pettah_chg5": "Wasserstein distance (normed): 0.123",
+    "retail_margin_chg5": "Wasserstein distance (normed): 0.171",
+    "basket_ratio": "Wasserstein distance (normed): 0.275",
+    "upcountry_basket_ratio": "Wasserstein distance (normed): 0.121",
+    "days_to_next_holiday": "Wasserstein distance (normed): 0.218",
+    "days_since_last_holiday": "Wasserstein distance (normed): 0.279",
+    "month": "Jensen-Shannon distance: 0.431",
+    "monsoon_period": "Jensen-Shannon distance: 0.318"
+  },
+  "stable_columns": [
+    "days_to_next_poya",
+    "dow",
+    "is_festival_window",
+    "is_imputed_recent",
+    "item",
+    "ret_1",
+    "season",
+    "spread_pettah",
+    "z_20"
+  ],
+  "monthly_drift_limit": 0.7135772472342401,
+  "retrain_months": [
+    "2026-02"
+  ]
+}

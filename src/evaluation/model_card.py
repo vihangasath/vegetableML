@@ -87,7 +87,8 @@ def build(cfg: Config) -> str:
         "- Nominal prices; market closures leave gaps (≤2 days forward-filled, longer gaps left missing).",
         f"- Distribution shift: Test follows Cyclone Ditwah (Nov 2025); spike rate differs strongly "
         f"between Train/Calibration/Test. Drifted features Train → Test: "
-        f"{drift.get('n_drifted', '-')} of {drift.get('n_columns', '-')}.",
+        f"{drift.get('n_drifted', '-')} of {drift.get('n_columns', '-')} "
+        f"(data-driven features: {drift.get('monitored_drift_share', float('nan')):.0%}).",
         "- The decision threshold was tuned on a calm Calibration period (few spikes).",
         "- One data-entry outlier fix uses the next day's price (mild look-ahead in cleaning only).",
         "- No new data is fetched: retraining is demonstrated (simulated), not live.",

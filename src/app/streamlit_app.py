@@ -386,7 +386,11 @@ def page_performance():
         st.metric(
             "Drifted features", f"{d['n_drifted']} / {d['n_columns']} ({d['drift_share']:.0%})"
         )
-        st.json(d.get("most_drifted", {}), expanded=False)
+        st.caption(
+            f"Data-driven features (groups A-C) drifted: {d['monitored_drift_share']:.0%} "
+            "of monitored features. Calendar features shift by design and are not monitored."
+        )
+        st.json(d.get("drifted_columns", {}), expanded=False)
         st.markdown(read_text("reports/tables/retraining_policy.md"))
         html = ROOT / "reports/drift.html"
         if html.exists() and st.toggle("Show full Evidently report"):

@@ -1,20 +1,114 @@
 # Vegetable Price Spike Early Warning — Dambulla, Sri Lanka
 
-1-week-ahead, explainable warnings of wholesale vegetable price spikes using an
-**Explainable Boosting Machine (EBM)** with **conformal** uncertainty intervals.
+[![CI](https://github.com/vihangasath/vegetableML/actions/workflows/ci.yml/badge.svg)](https://github.com/vihangasath/vegetableML/actions/workflows/ci.yml)
+[![Train](https://github.com/vihangasath/vegetableML/actions/workflows/train.yml/badge.svg)](https://github.com/vihangasath/vegetableML/actions/workflows/train.yml)
 
-> Work in progress — see `docs/09_TASKS.md` for the plan. Full README written in task T13.
+A **1-week-ahead, explainable warning** that a vegetable's wholesale price at Dambulla is about
+to spike, with a price forecast and an honest uncertainty interval.
+
+- **Core model:** Explainable Boosting Machine (EBM, a boosted GA²M) — glass-box, every
+  prediction is an exact sum of per-feature contributions.
+- **Uncertainty:** split-conformal prediction intervals (80% / 90%), plus adaptive conformal
+  inference (ACI) for the drifting post-cyclone period.
+- **Evaluation:** walk-forward CV with embargo, a single untouched Test block, naive + lecture
+  baselines (logistic, linear/ridge, SVM, random forest), block-bootstrap CIs, stress slices.
+- **MLOps:** `make all` reproduces everything; MLflow tracking + model registry; GitHub Actions
+  CI (lint + leakage tests) and a training workflow with an evaluation gate; Docker (API + UI);
+  Evidently drift report and a simulated retraining policy.
+
+## Results (Test block 2025-12-01 → 2026-06-12, evaluated once)
+
+Spike = price in 5 trading days > 1.5 × its 20-trading-day median. 6 vegetables (Beans, Brinjal,
+Cabbage, Carrot, Pumpkin, Tomato); 22.5% of Test rows are spikes.
+
+| Spike warning | PR-AUC | ROC-AUC | F1 | Event recall | Brier |
+|---|---|---|---|---|---|
+| **EBM v2** | **0.672** | 0.885 | 0.639 | **0.643** | 0.116 |
+| SVM (RBF) | 0.695 | 0.896 | 0.657 | 0.607 | 0.107 |
+| Random forest *(best baseline in CV)* | 0.687 | 0.890 | 0.662 | 0.571 | 0.117 |
+| Logistic regression | 0.682 | 0.890 | 0.663 | 0.536 | 0.154 |
+| Naive persistence | 0.640 | 0.848 | 0.559 | 0.357 | – |
+
+| Price forecast | MAE (Rs./kg) | MASE | R² | 80% interval coverage |
+|---|---|---|---|---|
+| **EBM v2** + conformal | 58.3 | 0.922 | 0.564 | 0.775 static · 0.801 adaptive |
+| Ridge regression | 58.5 | 0.909 | 0.556 | – |
+| Naive persistence | 64.5 | 1.000 | 0.471 | – |
+
+- EBM beats naive persistence and is **within 0.015 PR-AUC of the best CV baseline** (random
+  forest; block-bootstrap 95% CI of the difference [−0.056, +0.026]) while being fully
+  interpretable — and it catches the **most spike episodes** (64%, median 8 trading days ahead).
+- Walk-forward CV (Train, 5 folds): EBM PR-AUC 0.616 vs naive 0.602, RF 0.621; best-calibrated
+  probabilities (Brier 0.093). Evaluation gate: **passed**.
+- Explanation-driven v1 → v2: removed a jagged `week_of_year` term and made spike risk monotone in
+  today's price ratio → regressor MAE 0.2430 → 0.2420 at equal PR-AUC
+  (`reports/xai/improvement_log.md`).
+- Learned seasonality: spike risk peaks in January and April–May (New Year season, Vesak, SW
+  monsoon onset); Tomato is the most spike-prone item (`reports/figures/xai_seasonal_profile.png`).
+
+Full tables: `reports/tables/`, metrics: `reports/metrics.json`, model card: `reports/model_card.md`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[data/raw/vegetables.srilanka.rda<br/>SHA-256 checked] --> B[load + profile]
+    B --> C[clean<br/>trading-day grid, outliers, ≤2-day ffill]
+    C --> D[targets + features<br/>y_spike, y_ratio, 33 features A–E]
+    D --> E[walk-forward CV<br/>baselines + EBM grid]
+    E --> F[final fit on Train<br/>threshold, conformal on Calibration]
+    F --> G[Test evaluation once<br/>metrics.json, tables, figures]
+    F --> H[XAI<br/>shapes, interactions, SHAP vs EBM]
+    G --> I[drift + retraining policy<br/>Evidently]
+    G --> J{evaluation gate}
+    F --> K[(models/ + MLflow registry)]
+    K --> L[FastAPI :8000]
+    K --> M[Streamlit UI :8501]
+```
 
 ## Quickstart
 
 ```bash
-make venv     # create .venv (Python 3.11)
-make setup    # install dependencies
-make test     # run unit tests
-make help     # list every command
+make venv && make setup   # Python 3.11 virtualenv + dependencies
+make all                  # data -> features -> train -> evaluate -> explain -> drift -> gate (~30 min)
+make app                  # Streamlit UI on http://localhost:8501
+make api                  # FastAPI on http://localhost:8000/docs
+make test                 # unit tests (incl. leakage tests)
+make mlflow               # MLflow UI on http://localhost:5000
+docker compose up --build # API + UI in containers
+make help                 # every command
 ```
 
-## Data credit
+Trained artifacts (`models/`) and reports (`reports/`) are committed, so `make app`, `make api`
+and `docker compose up` work straight after cloning, without retraining.
 
-Prices from the `vegetablesSriLanka` dataset (Talagala, Jayarathne & Talagala; GPL-3), compiled from
-Central Bank of Sri Lanka Daily Price Reports. See `data/raw/SOURCE.md`.
+## Repository map
+
+| Path | What |
+|---|---|
+| `config.yaml` | every tunable (single source of truth, validated by `src/config.py`) |
+| `src/data/` | load (`.rda` via pyreadr, SHA-256 check), profile, clean |
+| `src/features/` | targets + splits/embargo, calendar (holidays, Poya, festivals), features |
+| `src/models/` | baselines, EBM, conformal, training orchestration |
+| `src/evaluation/` | metrics, walk-forward CV, Test report + gate, model card |
+| `src/explain/` | EBM explanations, SHAP on RF, explanation-driven v1 → v2 loop |
+| `src/monitoring/drift.py` | Evidently drift + retraining-policy simulation |
+| `src/api/`, `src/app/`, `src/serving.py` | FastAPI, Streamlit, shared inference layer |
+| `reports/` | data profile, decisions log, tables, figures, metrics.json, model card |
+| `docs/` | project brief, design docs, task plan, viva notes, demo script |
+
+## Data and licence
+
+Prices come from the `vegetablesSriLanka` dataset by Thiyanga S. Talagala, Thisuri Jayarathne and
+Priyanga Dilini Talagala (University of Sri Jayewardenepura), compiled from **Central Bank of Sri
+Lanka Daily Price Reports**, distributed under **GPL-3**
+([thiyangt/vegetablesSriLanka](https://github.com/thiyangt/vegetablesSriLanka)). The raw file is
+redistributed unchanged in `data/raw/` under that licence; provenance and hash in
+`data/raw/SOURCE.md`. No new price records are fetched; the app makes no external calls.
+
+## Limitations
+
+Advisory only. No weather features (gated pending approval). Prices are nominal; market closures
+leave gaps. The Test period follows Cyclone Ditwah (Nov 2025) and differs strongly from the
+training data — see `reports/drift.html` and `reports/model_card.md`. Retraining is demonstrated
+on historical data, not live.

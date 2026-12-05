@@ -92,8 +92,9 @@ gate:
   min_calib_coverage_80: 0.70
 
 monitoring:                 # retraining policy (docs/07 section 7)
-  drift_share: 0.30         # retrain if > 30% of features drift
+  drift_quantile: 0.95      # retrain if a month's drift score > 95th pct of Train months (empirical null)
   coverage_drop: 0.10       # ... or rolling 60-day 80% coverage < 70%
+  pr_auc_margin: 0.02       # ... or rolling EBM PR-AUC < naive PR-AUC - margin
 
 mlflow:
   tracking_uri: mlflow.db   # SQLite file (registry needs a database backend)
