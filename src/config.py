@@ -59,9 +59,12 @@ class SplitsConfig(_Section):
         # Train -> Calibration -> Test must be strictly ordered and non-overlapping.
         # Overlap would let a model be evaluated on days it was trained on.
         order = [
-            self.train_start, self.train_end,
-            self.calib_start, self.calib_end,
-            self.test_start, self.test_end,
+            self.train_start,
+            self.train_end,
+            self.calib_start,
+            self.calib_end,
+            self.test_start,
+            self.test_end,
         ]
         if any(a >= b for a, b in pairwise(order)):
             raise ValueError(
@@ -112,6 +115,17 @@ class CVConfig(_Section):
     embargo: int = Field(ge=0)
 
 
+class BaselinesConfig(_Section):
+    logistic_C: list[float]
+    ridge_alpha: list[float]
+    svm_C: list[float]
+    svr_epsilon: float = Field(ge=0)
+    rf_n_estimators: int = Field(gt=0)
+    rf_max_depth: list[int | None]
+    rf_min_samples_leaf: int = Field(gt=0)
+    cv_threshold: float = Field(gt=0, lt=1)
+
+
 class EBMConfig(_Section):
     interactions: int = Field(ge=0)
     max_bins: int = Field(gt=1)
@@ -123,6 +137,10 @@ class EBMConfig(_Section):
     inner_bags: int = Field(ge=0)
     random_state: int
     use_sample_weight: bool = True
+    tune_grid: dict[str, list[float | int]]
+    tune_outer_bags: int = Field(gt=0)
+    exclude_features: list[str] = Field(default_factory=list)
+    monotone_clf: dict[str, int] = Field(default_factory=dict)
 
 
 class ConformalConfig(_Section):
@@ -151,6 +169,11 @@ class GateConfig(_Section):
     min_calib_coverage_80: float = Field(ge=0, le=1)
 
 
+class MonitoringConfig(_Section):
+    drift_share: float = Field(gt=0, le=1)
+    coverage_drop: float = Field(ge=0, le=1)
+
+
 class MLflowConfig(_Section):
     tracking_uri: str
     experiment_cv: str
@@ -159,15 +182,18 @@ class MLflowConfig(_Section):
 
 class Config(_Section):
     seed: int
+    model_version: str
     data: DataConfig
     splits: SplitsConfig
     targets: TargetsConfig
     features: FeaturesConfig
     cv: CVConfig
+    baselines: BaselinesConfig
     ebm: EBMConfig
     conformal: ConformalConfig
     ui: UIConfig
     gate: GateConfig
+    monitoring: MonitoringConfig
     mlflow: MLflowConfig
 
     @model_validator(mode="after")

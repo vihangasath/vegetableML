@@ -22,8 +22,20 @@ import pandas as pd
 
 from src.config import Config
 
-MONSOON = {12: "NEM", 1: "NEM", 2: "NEM", 3: "FIM", 4: "FIM", 5: "SWM", 6: "SWM", 7: "SWM",
-           8: "SWM", 9: "SWM", 10: "SIM", 11: "SIM"}
+MONSOON = {
+    12: "NEM",
+    1: "NEM",
+    2: "NEM",
+    3: "FIM",
+    4: "FIM",
+    5: "SWM",
+    6: "SWM",
+    7: "SWM",
+    8: "SWM",
+    9: "SWM",
+    10: "SIM",
+    11: "SIM",
+}
 
 
 def holiday_table(years: range) -> pd.DataFrame:
@@ -84,16 +96,18 @@ def calendar_features(dates: pd.DatetimeIndex, cfg: Config) -> pd.DataFrame:
         | _near(dates, diwali, c.festival_half_width_days)
     )
     d0, d1 = (pd.Timestamp(x) for x in cfg.features.ditwah_window)
-    return pd.DataFrame({
-        "date": dates,
-        "dow": dates.dayofweek,
-        "month": dates.month,
-        "week_of_year": dates.isocalendar().week.to_numpy().astype(int),
-        "days_to_next_holiday": _days_to_next(dates, all_days),
-        "days_since_last_holiday": _days_since_last(dates, all_days),
-        "days_to_next_poya": _days_to_next(dates, poya),
-        "is_festival_window": festival.astype(int),
-        "season": np.where(dates.month.isin([10, 11, 12, 1, 2, 3]), "Maha", "Yala"),
-        "monsoon_period": dates.month.map(MONSOON).to_numpy(),
-        "post_ditwah": ((dates >= d0) & (dates <= d1)).astype(int),
-    })
+    return pd.DataFrame(
+        {
+            "date": dates,
+            "dow": dates.dayofweek,
+            "month": dates.month,
+            "week_of_year": dates.isocalendar().week.to_numpy().astype(int),
+            "days_to_next_holiday": _days_to_next(dates, all_days),
+            "days_since_last_holiday": _days_since_last(dates, all_days),
+            "days_to_next_poya": _days_to_next(dates, poya),
+            "is_festival_window": festival.astype(int),
+            "season": np.where(dates.month.isin([10, 11, 12, 1, 2, 3]), "Maha", "Yala"),
+            "monsoon_period": dates.month.map(MONSOON).to_numpy(),
+            "post_ditwah": ((dates >= d0) & (dates <= d1)).astype(int),
+        }
+    )

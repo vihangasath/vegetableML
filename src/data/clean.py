@@ -56,11 +56,16 @@ def fix_outliers(grid: pd.DataFrame, factor: float) -> tuple[pd.DataFrame, pd.Da
                 observed = s.dropna()
                 for idx in mask[mask].index:
                     pos = observed.index.get_loc(idx)
-                    log.append({
-                        "date": idx[0].date(), "item": item, "series": col,
-                        "prev": observed.iloc[pos - 1], "value": s[idx],
-                        "next": observed.iloc[pos + 1],
-                    })
+                    log.append(
+                        {
+                            "date": idx[0].date(),
+                            "item": item,
+                            "series": col,
+                            "prev": observed.iloc[pos - 1],
+                            "value": s[idx],
+                            "next": observed.iloc[pos + 1],
+                        }
+                    )
                 grid.loc[mask[mask].index, col] = float("nan")
     return grid, pd.DataFrame(log, columns=["date", "item", "series", "prev", "value", "next"])
 
@@ -103,6 +108,8 @@ def run(cfg: Config) -> pd.DataFrame:
     out.to_parquet(cfg.path("data/interim/prices_clean.parquet"), index=False)
     log.to_csv(cfg.path("reports/outliers_fixed.csv"), index=False)
     n_imp = int(out["is_imputed"].sum())
-    print(f"[clean] {len(out):,} rows ({out['item'].nunique()} items), "
-          f"{len(log)} outliers fixed, {n_imp} target-price days imputed")
+    print(
+        f"[clean] {len(out):,} rows ({out['item'].nunique()} items), "
+        f"{len(log)} outliers fixed, {n_imp} target-price days imputed"
+    )
     return out

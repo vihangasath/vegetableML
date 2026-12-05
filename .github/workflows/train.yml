@@ -1,0 +1,55 @@
+# Training pipeline: full `make all` on the committed data, evaluation gate, artifacts.
+# Manual trigger + weekly schedule. With no new data, the schedule demonstrates the mechanism.
+name: Train
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"   # Mondays 03:00 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Pipeline (data -> features -> train -> evaluate -> explain -> drift)
+        env:
+          MLFLOW_DISABLE_AGENT_HINT: "1"
+        run: python -m src.pipeline --steps data features train evaluate explain drift
+
+      - name: Evaluation gate (fails the job if EBM does not beat the bars)
+        run: python -m src.pipeline --steps gate
+
+      - name: Upload models + reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-and-reports-${{ github.sha }}
+          path: |
+            models/
+            reports/
+            mlflow.db
+
+      - name: Commit refreshed metrics (main only)
+        if: github.ref == 'refs/heads/main' && success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/metrics.json reports/tables models/metadata.json
+          git diff --cached --quiet || git commit -m "ci: refresh metrics from train workflow [skip ci]"
+          git push

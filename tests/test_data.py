@@ -52,8 +52,13 @@ def test_real_dataset_loads_and_matches_documented_schema():
 
 def test_tidy_normalises_types_and_whitespace():
     raw = pd.DataFrame(
-        {"Date": ["2020-01-02"], "Item": [" Beans "], "Type": ["Wholesale"],
-         "Market": ["Dambulla "], "Price": ["150"]}
+        {
+            "Date": ["2020-01-02"],
+            "Item": [" Beans "],
+            "Type": ["Wholesale"],
+            "Market": ["Dambulla "],
+            "Price": ["150"],
+        }
     )
     out = tidy(raw)
     assert out.loc[0, "item"] == "Beans" and out.loc[0, "market"] == "Dambulla"
@@ -82,21 +87,25 @@ def _long(rows):
 
 
 def test_trading_days_ignore_dates_with_only_missing_prices():
-    df = _long([
-        ("2020-01-01", "A", "Wholesale", "Dambulla", 10.0),
-        ("2020-01-02", "A", "Wholesale", "Dambulla", np.nan),  # no price -> not a trading day
-        ("2020-01-03", "A", "Wholesale", "Pettah", 10.0),  # other market -> not counted
-    ])
+    df = _long(
+        [
+            ("2020-01-01", "A", "Wholesale", "Dambulla", 10.0),
+            ("2020-01-02", "A", "Wholesale", "Dambulla", np.nan),  # no price -> not a trading day
+            ("2020-01-03", "A", "Wholesale", "Pettah", 10.0),  # other market -> not counted
+        ]
+    )
     assert list(trading_days(df, "Dambulla")) == [pd.Timestamp("2020-01-01")]
 
 
 def test_coverage_counts_absent_rows_as_missing():
-    df = _long([
-        ("2020-01-01", "A", "Wholesale", "Dambulla", 10.0),
-        ("2020-01-02", "A", "Wholesale", "Dambulla", 11.0),
-        ("2020-01-03", "A", "Wholesale", "Dambulla", 12.0),
-        ("2020-01-01", "B", "Wholesale", "Dambulla", 5.0),  # B has no rows at all on 2nd/3rd
-    ])
+    df = _long(
+        [
+            ("2020-01-01", "A", "Wholesale", "Dambulla", 10.0),
+            ("2020-01-02", "A", "Wholesale", "Dambulla", 11.0),
+            ("2020-01-03", "A", "Wholesale", "Dambulla", 12.0),
+            ("2020-01-01", "B", "Wholesale", "Dambulla", 5.0),  # B has no rows at all on 2nd/3rd
+        ]
+    )
     days = trading_days(df, "Dambulla")
     cov = coverage_table(df, days, date(2020, 1, 1)).set_index("item")["coverage"]
     assert cov["A"] == 1.0
@@ -105,12 +114,14 @@ def test_coverage_counts_absent_rows_as_missing():
 
 def test_select_items_applies_threshold_and_cap():
     cfg = load_config()
-    cov = pd.DataFrame({
-        "item": cfg.data.candidate_items + ["Potato (Imp)"],
-        "market": cfg.data.market_target,
-        "type": cfg.data.type_target,
-        "coverage": np.linspace(0.99, 0.80, len(cfg.data.candidate_items) + 1),
-    })
+    cov = pd.DataFrame(
+        {
+            "item": cfg.data.candidate_items + ["Potato (Imp)"],
+            "market": cfg.data.market_target,
+            "type": cfg.data.type_target,
+            "coverage": np.linspace(0.99, 0.80, len(cfg.data.candidate_items) + 1),
+        }
+    )
     sel = select_items(cov, cfg)
     assert "Potato (Imp)" not in set(sel["item"])  # not a local candidate
     assert sel["selected"].sum() <= cfg.data.max_items

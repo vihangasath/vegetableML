@@ -130,6 +130,8 @@ def run(cfg: Config) -> pd.DataFrame:
     ]
     out = cfg.path("reports/tables/spike_rates.md")
     out.write_text("\n".join(lines), encoding="utf-8")
-    print(f"[targets] overall train spike rate at {t.spike_threshold}: "
-          f"{overall[t.spike_threshold]:.1%}; rule picks {chosen} -> {out}")
+    print(
+        f"[targets] overall train spike rate at {t.spike_threshold}: "
+        f"{overall[t.spike_threshold]:.1%}; rule picks {chosen} -> {out}"
+    )
     return table

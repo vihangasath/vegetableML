@@ -136,7 +136,8 @@ def run(cfg: Config) -> pd.DataFrame:
     outliers = (
         target.groupby("item")["price"]
         .apply(lambda s: int(suspect_outliers(s, cfg.data.outlier_factor).sum()))
-        .rename("suspect_outliers").reset_index()
+        .rename("suspect_outliers")
+        .reset_index()
     )
     stats = stats.merge(outliers, on="item")
 
@@ -179,9 +180,14 @@ def run(cfg: Config) -> pd.DataFrame:
         "",
         f"Gaps longer than 7 calendar days ({len(long_gaps)}):",
         "",
-        _md(long_gaps.assign(before=long_gaps["before"].dt.strftime("%Y-%m-%d"),
-                             after=long_gaps["after"].dt.strftime("%Y-%m-%d")))
-        if len(long_gaps) else "_none_",
+        _md(
+            long_gaps.assign(
+                before=long_gaps["before"].dt.strftime("%Y-%m-%d"),
+                after=long_gaps["after"].dt.strftime("%Y-%m-%d"),
+            )
+        )
+        if len(long_gaps)
+        else "_none_",
         "",
         "Trading days per ISO week, by year "
         "(used to set the horizon `h` so it spans ~7 calendar days):",
@@ -202,8 +208,11 @@ def run(cfg: Config) -> pd.DataFrame:
         f"Rule: local candidates only, coverage >= {cfg.data.min_coverage:.0%} since "
         f"{cfg.data.coverage_start}, at most {cfg.data.max_items} items, highest coverage first.",
         "",
-        _md(sel.assign(first=sel["first"].dt.strftime("%Y-%m-%d"),
-                       last=sel["last"].dt.strftime("%Y-%m-%d"))),
+        _md(
+            sel.assign(
+                first=sel["first"].dt.strftime("%Y-%m-%d"), last=sel["last"].dt.strftime("%Y-%m-%d")
+            )
+        ),
         "",
         "## Figures",
         "One plot per item in `reports/figures/profile/` (Dambulla wholesale vs Pettah wholesale, "

@@ -4,7 +4,7 @@
 VENV := .venv
 PY   := $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python)
 
-.PHONY: help venv setup data features train evaluate explain drift all app api test lint format clean
+.PHONY: help venv setup data features train evaluate explain drift gate improve all app api test lint format clean docker mlflow
 
 help:  ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -34,7 +34,13 @@ explain:  ## XAI outputs -> reports/figures, reports/xai
 drift:  ## Evidently -> reports/drift.html
 	$(PY) -m src.pipeline --steps drift
 
-all:  ## data -> features -> train -> evaluate -> explain -> drift
+gate:  ## fail if EBM does not beat naive / MASE >= 1 / coverage too low
+	$(PY) -m src.pipeline --steps gate
+
+improve:  ## explanation-driven loop: EBM v1 vs v2 on walk-forward CV
+	$(PY) -m src.explain.improve
+
+all:  ## data -> features -> train -> evaluate -> explain -> drift -> gate
 	$(PY) -m src.pipeline --steps all
 
 app:  ## Streamlit UI on :8501
@@ -42,6 +48,12 @@ app:  ## Streamlit UI on :8501
 
 api:  ## FastAPI on :8000
 	$(PY) -m uvicorn src.api.main:app --reload
+
+docker:  ## build + start API (:8000) and UI (:8501) containers
+	docker compose up --build
+
+mlflow:  ## MLflow UI on :5000 (experiments, runs, model registry)
+	$(PY) -m mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
 
 test:  ## run unit tests
 	$(PY) -m pytest -q

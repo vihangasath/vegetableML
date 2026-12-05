@@ -6,7 +6,6 @@ so any step can be rerun on its own. The Makefile targets just call this module,
     python -m src.pipeline --steps data
     python -m src.pipeline --steps all
 
-Steps are filled in task by task (see docs/09_TASKS.md); until then they say which task owns them.
 """
 
 from __future__ import annotations
@@ -16,13 +15,6 @@ import sys
 from collections.abc import Callable
 
 from src.config import Config, load_config
-
-
-def _todo(task: str) -> Callable[[Config], None]:
-    def step(cfg: Config) -> None:
-        raise NotImplementedError(f"this step is implemented in task {task}")
-
-    return step
 
 
 def _data(cfg: Config) -> None:
@@ -42,14 +34,54 @@ def _features(cfg: Config) -> None:
     build.run(cfg)
 
 
+def _train(cfg: Config) -> None:
+    from src.models import train
+
+    train.run(cfg)
+
+
+def _evaluate(cfg: Config) -> None:
+    from src.evaluation import report
+
+    report.run(cfg)
+
+
+def _explain(cfg: Config) -> None:
+    from src.explain import ebm_explain, shap_rf
+
+    ebm_explain.run(cfg)
+    shap_rf.run(cfg)
+
+
+def _drift(cfg: Config) -> None:
+    from src.evaluation import model_card
+    from src.monitoring import drift
+
+    drift.run(cfg)
+    model_card.run(cfg)  # needs drift summary + metrics
+
+
+def _gate(cfg: Config) -> None:
+    """Fail (exit 1) if the evaluation gate in reports/metrics.json did not pass."""
+    import json
+
+    gate = json.loads(cfg.path("reports/metrics.json").read_text())["gate"]
+    for name, check in gate.items():
+        if name != "passed":
+            print(f"[gate] {name}: {'PASS' if check['pass'] else 'FAIL'} {check}")
+    if not gate["passed"]:
+        raise SystemExit("[gate] evaluation gate FAILED")
+
+
 # Order matters: "all" runs them top to bottom.
 STEPS: dict[str, Callable[[Config], None]] = {
     "data": _data,
     "features": _features,
-    "train": _todo("T5/T6/T7"),
-    "evaluate": _todo("T9"),
-    "explain": _todo("T8"),
-    "drift": _todo("T12"),
+    "train": _train,
+    "evaluate": _evaluate,
+    "explain": _explain,
+    "drift": _drift,
+    "gate": _gate,
 }
 
 
@@ -65,7 +97,10 @@ def run(steps: list[str], cfg: Config) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--steps", nargs="+", default=["all"], choices=["all", *STEPS],
+        "--steps",
+        nargs="+",
+        default=["all"],
+        choices=["all", *STEPS],
         help="which steps to run (default: all)",
     )
     parser.add_argument("--config", default=None, help="path to config.yaml")

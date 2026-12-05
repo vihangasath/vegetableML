@@ -40,10 +40,17 @@ def _synthetic(seed: int = 0, start="2025-01-01", periods=160) -> pd.DataFrame:
         p = 100 * np.exp(np.cumsum(rng.normal(0, 0.08, periods)))
         p[rng.choice(periods, 5, replace=False)] *= 1.9  # occasional spikes
         for d, v in zip(dates, p, strict=True):
-            rows.append({
-                "date": d, "item": item, "price_dmb_wh": v, "price_target": v,
-                "price_pet_wh": v * 1.1, "price_dmb_rt": v * 1.4, "is_imputed": 0,
-            })
+            rows.append(
+                {
+                    "date": d,
+                    "item": item,
+                    "price_dmb_wh": v,
+                    "price_target": v,
+                    "price_pet_wh": v * 1.1,
+                    "price_dmb_rt": v * 1.4,
+                    "is_imputed": 0,
+                }
+            )
     df = pd.DataFrame(rows)
     df.loc[df.sample(frac=0.03, random_state=seed).index, PRICE_COLS] = np.nan
     return df
@@ -110,9 +117,9 @@ def test_basket_ratio_excludes_own_item(cfg):
 
 
 def test_calendar_features(cfg):
-    dates = pd.DatetimeIndex(pd.to_datetime(
-        ["2025-04-10", "2025-06-15", "2025-12-20", "2026-01-03", "2025-05-12"]
-    ))
+    dates = pd.DatetimeIndex(
+        pd.to_datetime(["2025-04-10", "2025-06-15", "2025-12-20", "2026-01-03", "2025-05-12"])
+    )
     cal = calendar_features(dates, cfg).set_index("date")
     assert cal.loc["2025-04-10", "is_festival_window"] == 1  # New Year season
     assert cal.loc["2025-06-15", "is_festival_window"] == 0

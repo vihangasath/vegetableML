@@ -23,7 +23,8 @@ def _clean(prices: dict[str, list[float]]) -> pd.DataFrame:
     dates = pd.bdate_range("2020-01-01", periods=n)
     rows = [
         {"date": d, "item": item, "price_dmb_wh": p, "price_target": p}
-        for item, ps in prices.items() for d, p in zip(dates, ps, strict=True)
+        for item, ps in prices.items()
+        for d, p in zip(dates, ps, strict=True)
     ]
     return pd.DataFrame(rows)
 
@@ -47,10 +48,15 @@ def test_ffill_never_fills_before_first_observation():
 
 
 def test_grid_has_row_for_every_trading_day_even_when_price_missing():
-    long = pd.DataFrame({
-        "date": pd.to_datetime(["2020-01-01", "2020-01-03"]),
-        "item": "A", "type": "Wholesale", "market": "Dambulla", "price": [10.0, 12.0],
-    })
+    long = pd.DataFrame(
+        {
+            "date": pd.to_datetime(["2020-01-01", "2020-01-03"]),
+            "item": "A",
+            "type": "Wholesale",
+            "market": "Dambulla",
+            "price": [10.0, 12.0],
+        }
+    )
     days = pd.DatetimeIndex(pd.to_datetime(["2020-01-01", "2020-01-02", "2020-01-03"]))
     grid = to_grid(long, days, ["A"])
     assert len(grid) == 3 and np.isnan(grid["price_dmb_wh"].iloc[1])
@@ -61,7 +67,8 @@ def test_outlier_fix_sets_na_and_logs():
     idx = pd.MultiIndex.from_product([days, ["A"]], names=["date", "item"])
     grid = pd.DataFrame(
         {"price_dmb_wh": [100, 100, 900, 100, 100], "price_pet_wh": 100.0, "price_dmb_rt": 100.0},
-        index=idx, dtype=float,
+        index=idx,
+        dtype=float,
     )
     fixed, log = fix_outliers(grid, 3.0)
     assert np.isnan(fixed["price_dmb_wh"].iloc[2])

@@ -48,24 +48,33 @@ def feature_registry(cfg: Config) -> list[Feature]:
         Feature(f"z_{w}", "A", f"(p_t - mean_{w}) / std_{w} of price over last {w} days"),
         Feature(f"max_ratio_{w}", "A", f"max(p over last {w} days) / m_t"),
         Feature(f"min_ratio_{w}", "A", f"min(p over last {w} days) / m_t"),
-        Feature("days_since_last_spike", "A",
-                "trading days since the last spike whose label resolved at or before t"),
+        Feature(
+            "days_since_last_spike",
+            "A",
+            "trading days since the last spike whose label resolved at or before t",
+        ),
         Feature("is_imputed_recent", "A", "number of forward-filled prices in the last 5 days"),
         Feature("spread_pettah", "B", "log(Pettah wholesale_t / Dambulla wholesale_t)"),
         Feature("retail_margin", "B", "log(Dambulla retail_t / Dambulla wholesale_t)"),
         Feature("spread_pettah_chg5", "B", "spread_pettah_t - spread_pettah_(t-5)"),
         Feature("retail_margin_chg5", "B", "retail_margin_t - retail_margin_(t-5)"),
         Feature("basket_ratio", "C", "median over OTHER selected items of log(p_t / m_t)"),
-        Feature("upcountry_basket_ratio", "C",
-                "same, over other up-country items only (market-wide hill-country supply shock)"),
+        Feature(
+            "upcountry_basket_ratio",
+            "C",
+            "same, over other up-country items only (market-wide hill-country supply shock)",
+        ),
         Feature("dow", "D", "day of week (0 = Monday)"),
         Feature("month", "D", "calendar month"),
         Feature("week_of_year", "D", "ISO week number"),
         Feature("days_to_next_holiday", "D", "calendar days to next public/Poya holiday"),
         Feature("days_since_last_holiday", "D", "calendar days since last public/Poya holiday"),
         Feature("days_to_next_poya", "D", "calendar days to next Full Moon Poya day"),
-        Feature("is_festival_window", "D",
-                "New Year (Apr 1-20), Christmas-New Year (Dec 15-Jan 5), Vesak/Deepavali +/-3d"),
+        Feature(
+            "is_festival_window",
+            "D",
+            "New Year (Apr 1-20), Christmas-New Year (Dec 15-Jan 5), Vesak/Deepavali +/-3d",
+        ),
         Feature("season", "D", "Maha (Oct-Mar) / Yala (Apr-Sep)"),
         Feature("monsoon_period", "D", "NEM / FIM / SWM / SIM"),
         Feature("item", "E", "vegetable name (categorical)"),
@@ -137,14 +146,20 @@ def basket_features(df: pd.DataFrame, upcountry: list[str]) -> pd.DataFrame:
     for item in items:
         others = [i for i in items if i != item]
         up_others = [i for i in ups if i != item]
-        parts.append(pd.DataFrame({
-            "date": r0.index,
-            "item": item,
-            "basket_ratio": r0[others].median(axis=1, skipna=True).to_numpy(),
-            "upcountry_basket_ratio": (
-                r0[up_others].median(axis=1, skipna=True).to_numpy() if up_others else np.nan
-            ),
-        }))
+        parts.append(
+            pd.DataFrame(
+                {
+                    "date": r0.index,
+                    "item": item,
+                    "basket_ratio": r0[others].median(axis=1, skipna=True).to_numpy(),
+                    "upcountry_basket_ratio": (
+                        r0[up_others].median(axis=1, skipna=True).to_numpy()
+                        if up_others
+                        else np.nan
+                    ),
+                }
+            )
+        )
     return pd.concat(parts, ignore_index=True)
 
 
@@ -156,24 +171,40 @@ def build_features(clean: pd.DataFrame, cfg: Config) -> pd.DataFrame:
     t = cfg.targets
     df = make_targets(clean, t.horizon, t.baseline_window, t.min_periods, t.spike_threshold)
     df = df.sort_values(["item", "date"]).reset_index(drop=True)
-    ab = pd.concat(
-        [per_item_features(g, cfg) for _, g in df.groupby("item", sort=False)]
-    ).loc[df.index]
+    ab = pd.concat([per_item_features(g, cfg) for _, g in df.groupby("item", sort=False)]).loc[
+        df.index
+    ]
     df = pd.concat([df, ab], axis=1)
     df = df.merge(basket_features(df, cfg.features.upcountry_items), on=["date", "item"])
     df = df.merge(calendar_features(pd.DatetimeIndex(df["date"].unique()), cfg), on="date")
     df["split"] = assign_splits(df, cfg).to_numpy()
 
-    meta = ["date", "item", "split", "y_ratio", "y_spike", "m_t", "p_t", "p_future",
-            "is_imputed", "post_ditwah"]
+    meta = [
+        "date",
+        "item",
+        "split",
+        "y_ratio",
+        "y_spike",
+        "m_t",
+        "p_t",
+        "p_future",
+        "is_imputed",
+        "post_ditwah",
+    ]
     feats = [c for c in feature_columns(cfg) if c not in meta]
     return df[meta + feats].sort_values(["date", "item"]).reset_index(drop=True)
 
 
 def write_dictionary(df: pd.DataFrame, cfg: Config) -> str:
     """Markdown feature dictionary with formula, group and missing share per feature."""
-    groups = {"A": "Own-price dynamics", "B": "Market structure", "C": "Cross-vegetable",
-              "D": "Calendar", "E": "Item identity", "F": "Weather"}
+    groups = {
+        "A": "Own-price dynamics",
+        "B": "Market structure",
+        "C": "Cross-vegetable",
+        "D": "Calendar",
+        "E": "Item identity",
+        "F": "Weather",
+    }
     lab = df[df["y_ratio"].notna()]
     lines = [
         "# Feature dictionary",
@@ -216,6 +247,8 @@ def run(cfg: Config) -> pd.DataFrame:
     df.to_parquet(out, index=False)
     cfg.path("reports/feature_dictionary.md").write_text(write_dictionary(df, cfg), "utf-8")
     labelled = df["y_ratio"].notna().sum()
-    print(f"[features] {len(df):,} rows ({labelled:,} labelled), "
-          f"{len(feature_columns(cfg))} features -> {out}")
+    print(
+        f"[features] {len(df):,} rows ({labelled:,} labelled), "
+        f"{len(feature_columns(cfg))} features -> {out}"
+    )
     return df
