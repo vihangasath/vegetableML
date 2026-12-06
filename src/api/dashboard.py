@@ -17,7 +17,7 @@ import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import JSONResponse
 
-from src.api.deps import get_predictor
+from src.api.deps import ready_predictor
 from src.config import ROOT
 from src.evaluation.metrics import event_metrics
 from src.features.labels import (
@@ -145,7 +145,7 @@ def _sentence_reasons(expl: dict, n: int = 3) -> list[dict]:
 
 
 @router.get("/context")
-def context(p: Predictor = Depends(get_predictor)):
+def context(p: Predictor = Depends(ready_predictor)):
     f = p.features
     usable = f[f["m_t"].notna()]
     test = usable[usable["split"] == "test"]
@@ -172,7 +172,7 @@ def context(p: Predictor = Depends(get_predictor)):
 
 
 @router.get("/outlook")
-def outlook(date: date = Query(...), p: Predictor = Depends(get_predictor)):
+def outlook(date: date = Query(...), p: Predictor = Depends(ready_predictor)):
     """The market board: one row per vegetable for a decision date."""
     rows = []
     for item in p.items:
@@ -207,7 +207,7 @@ def item_detail(
     item: str = Query(...),
     date: date = Query(...),
     n: int = 90,
-    p: Predictor = Depends(get_predictor),
+    p: Predictor = Depends(ready_predictor),
 ):
     pr = _guard(p.predict, item, date)
     ex = _guard(p.explain, item, date, "spike")
@@ -236,7 +236,7 @@ def item_detail(
 
 @router.get("/features")
 def editable_features(
-    item: str = Query(...), date: date = Query(...), p: Predictor = Depends(get_predictor)
+    item: str = Query(...), date: date = Query(...), p: Predictor = Depends(ready_predictor)
 ):
     """Inputs the what-if sliders may change, with current value and a sensible range."""
     r = _guard(p.row, item, date).iloc[0]
@@ -267,7 +267,7 @@ def editable_features(
 
 
 @router.get("/timeline")
-def timeline(p: Predictor = Depends(get_predictor)):
+def timeline(p: Predictor = Depends(ready_predictor)):
     path = ROOT / "reports/predictions_test.parquet"
     if not path.exists():
         raise HTTPException(404, "run `make evaluate` first")
@@ -443,7 +443,7 @@ def _rolling_coverage(d: pd.DataFrame, lo: str, hi: str, window: int = 20) -> pd
 
 
 @router.get("/monitoring")
-def monitoring(p: Predictor = Depends(get_predictor)):
+def monitoring(p: Predictor = Depends(ready_predictor)):
     drift = _read_json("reports/drift_summary.json")
     policy = _read_csv("reports/tables/retraining_policy.csv")
     m = _read_json("reports/metrics.json") or {}
@@ -483,7 +483,7 @@ def seasonal():
 
 
 @router.get("/about")
-def about(p: Predictor = Depends(get_predictor)):
+def about(p: Predictor = Depends(ready_predictor)):
     card = ROOT / "reports/model_card.md"
     dec = ROOT / "reports/DECISIONS.md"
     meta = p.meta

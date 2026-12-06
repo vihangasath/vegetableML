@@ -70,7 +70,7 @@ Update the checkbox and add a one-line note when done. Log decisions in `reports
 - [x] `src/pipeline.py` + `make all`; MLflow registry for final models. — alias `production`.
 - [x] `train.yml` workflow with evaluation gate + artifacts; Dockerfile + compose. — `docker compose up` verified (API + UI healthy, image 2 GB); run train.yml once from the Actions tab.
 - [x] Evidently drift report + retraining-policy simulation (`docs/07` §6–7). — empirical-null drift limit.
-- [ ] Deploy Streamlit (Community Cloud or HF Spaces); add URL to README. — **student action**: needs your account. The dashboard ships in the Docker image (port 8000); e.g. a Hugging Face Space with the Docker SDK.
+- [ ] Deploy Streamlit (Community Cloud or HF Spaces); add URL to README. — **student action**: create the Render Blueprint from `render.yaml` and set the `RENDER_URL` variable (steps in `docs/12_DEPLOY_RENDER.md`). Everything else is prepared and verified on a simulated free instance.
 - **Accept:** green `train.yml` run on GitHub; `docker compose up` serves API + UI; public app URL works.
 
 ### T13 · Documentation (Day 13)

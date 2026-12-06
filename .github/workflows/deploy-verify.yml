@@ -1,0 +1,35 @@
+# After every push to main, wait until Render is serving THIS commit, then smoke-test it.
+# Render deploys a commit only after its checks (CI) pass (autoDeployTrigger: checksPass), so a
+# red CI means no deploy, and this job then times out red: the broken commit never went live.
+#
+# One-time setup: Settings -> Secrets and variables -> Actions -> Variables ->
+#   RENDER_URL = https://<your-service>.onrender.com   (no trailing slash)
+name: Verify deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: verify-deploy
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Wait for the rollout, then smoke-test the live service
+        env:
+          RENDER_URL: ${{ vars.RENDER_URL }}
+        run: |
+          if [ -z "$RENDER_URL" ]; then
+            echo "::notice::RENDER_URL repository variable is not set - skipping deploy verification"
+            exit 0
+          fi
+          python -m src.smoke_test "$RENDER_URL" --commit "${{ github.sha }}" --wait 1800

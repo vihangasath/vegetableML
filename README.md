@@ -83,6 +83,12 @@ make help                 # every command
 Trained artifacts (`models/`) and reports (`reports/`) are committed, so `make app`, `make api`
 and `docker compose up` work straight after cloning, without retraining.
 
+## Deploy (Render, free plan)
+
+`render.yaml` is a Blueprint: Render → *New* → *Blueprint* → pick this repo. Deploys are gated on CI,
+verified by `.github/workflows/deploy-verify.yml`, and kept warm by `uptime.yml`. Full guide:
+[`docs/12_DEPLOY_RENDER.md`](docs/12_DEPLOY_RENDER.md).
+
 ## Repository map
 
 | Path | What |

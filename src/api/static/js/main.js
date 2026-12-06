@@ -42,6 +42,11 @@ export function go(patch, { replace = true } = {}) {
   writeHash(replace && !pageChanged);
   show();
 }
+addEventListener("server-warming", (e) => {
+  // shown only while the very first request is waiting for a free server to load its model
+  const msg = document.querySelector("#app > .empty");
+  if (msg) msg.textContent = `The server is waking up and loading the model. On the free plan this can take a minute or two (try ${e.detail + 1})…`;
+});
 S.nav = go;
 S.outlook = outlook;
 

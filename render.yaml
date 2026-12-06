@@ -1,0 +1,15 @@
+# Render Blueprint: one free Docker web service running the dashboard + API.
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo. See docs/12_DEPLOY_RENDER.md.
+services:
+  - type: web
+    name: spike-watch
+    runtime: docker
+    plan: free                  # 512 MB RAM, 0.1 CPU; the app uses ~250 MB
+    region: singapore           # closest Render region to Sri Lanka
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health    # Render only routes traffic once this returns 200
+    autoDeployTrigger: checksPass   # deploy a commit only after its GitHub checks (CI) pass
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"

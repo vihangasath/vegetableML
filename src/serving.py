@@ -8,6 +8,7 @@ never recomputes features or calls any external service at runtime).
 from __future__ import annotations
 
 import json
+import os
 from datetime import date
 from functools import cached_property
 
@@ -125,6 +126,8 @@ class Predictor:
             "model_version": self.meta.get("model_version"),
             "data_sha256": self.meta.get("data_sha256"),
             "git_commit": self.meta.get("git_commit"),
+            # commit of the code that is actually running (Render sets RENDER_GIT_COMMIT)
+            "deploy_commit": os.getenv("RENDER_GIT_COMMIT") or os.getenv("DEPLOY_COMMIT"),
             "train_period": self.meta.get("train_period"),
             "test_period": self.meta.get("test_period"),
         }

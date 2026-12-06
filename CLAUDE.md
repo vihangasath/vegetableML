@@ -100,7 +100,9 @@ Added during implementation (beyond the target layout above):
 `src/explain/improve.py` (v1 → v2 loop, `make improve`), `src/evaluation/model_card.py`,
 `src/api/dashboard.py` (dashboard data endpoints `/api/*`), `src/api/static/` (front end),
 `src/features/labels.py` (plain-language names), `src/seasonal.py` (seasonal outlook for a future year,
-`make outlook`; analogue-days method, see its docstring), `requirements-serve.txt`. The original Streamlit UI was
+`make outlook`; analogue-days method, see its docstring), `src/api/gateway.py` (opens the port at once, loads the app in the background),
+`src/smoke_test.py` (post-deploy checks), `render.yaml` + `docs/12_DEPLOY_RENDER.md`, `requirements-serve.txt`.
+The original Streamlit UI was
 replaced by the dashboard (see `reports/DECISIONS.md`).
 Decision thresholds come from walk-forward out-of-fold predictions, not Calibration — see
 `reports/DECISIONS.md`.

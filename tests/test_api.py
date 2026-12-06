@@ -29,7 +29,7 @@ def client():
 
 @pytest.fixture(scope="module")
 def sample(client):
-    from src.api.main import get_predictor
+    from src.api.deps import get_predictor
 
     p = get_predictor()
     item = p.items[0]

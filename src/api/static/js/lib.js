@@ -159,13 +159,23 @@ export function withTip(el, rowsFn) {
 export async function api(path, params = {}, opts = {}) {
   const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v != null));
   const url = path + (q.toString() ? "?" + q : "");
-  const res = await fetch(url, opts.body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(opts.body) } : undefined);
-  if (!res.ok) {
-    let detail = res.statusText;
-    try { const j = await res.json(); detail = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail); } catch { /* keep statusText */ }
-    const err = new Error(detail); err.status = res.status; throw err;
+  const init = opts.body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(opts.body) } : undefined;
+  // A freshly started (or woken-up) free server answers 503 "starting" while it loads the model:
+  // keep retrying for up to ~6 minutes and tell the page, instead of showing an error.
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url, init);
+    if (res.status === 503 && attempt < 90) {
+      window.dispatchEvent(new CustomEvent("server-warming", { detail: attempt }));
+      await new Promise((r) => setTimeout(r, 4000));
+      continue;
+    }
+    if (!res.ok) {
+      let detail = res.statusText;
+      try { const j = await res.json(); detail = typeof j.detail === "string" ? j.detail : JSON.stringify(j.detail); } catch { /* keep statusText */ }
+      const err = new Error(detail); err.status = res.status; throw err;
+    }
+    return res.json();
   }
-  return res.json();
 }
 
 // ------------------------------------------------------------------ Plotly theme

@@ -8,7 +8,7 @@ make setup            # .venv with requirements
 make all              # optional: regenerate everything (~30 min); artifacts are already committed
 docker compose build  # pre-build the image so the demo starts instantly
 ```
-Open tabs: GitHub repo → Actions; `make mlflow` (http://localhost:5000); the deployed dashboard URL.
+Open tabs: GitHub repo → Actions; `make mlflow` (http://localhost:5000); the deployed Render URL (and the **Verify deploy** run in GitHub Actions).
 
 ## 1. Problem + data (1 min)
 - README top section: 1-week-ahead spike warning at Dambulla; CBSL data via `vegetablesSriLanka`.

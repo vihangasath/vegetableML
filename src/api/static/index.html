@@ -8,10 +8,22 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3a2f'/%3E%3Cpath d='M6 22l6-5 4 3 6-10 4 4' fill='none' stroke='%23eda100' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/vendor/plotly.min.js"></script>
-  <script type="module" src="/static/js/main.js"></script>
+  <style>body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f2f5f3;color:#17201c}.empty{padding:64px 24px;text-align:center;color:#4c5752}@media(prefers-color-scheme:dark){body{background:#0d100e;color:#edf1ee}.empty{color:#c1c9c4}}</style>
+  <script>
+    // On a free server that is still waking up, the app files answer 503. Poll /health and reload
+    // the moment it is ready, so the visitor just sees the message and then the dashboard.
+    function waitThenReload() {
+      var tries = 0;
+      (function poll() {
+        fetch("/health", { cache: "no-store" }).then(function (r) { if (r.ok) location.reload(); else retry(); }).catch(retry);
+        function retry() { if (++tries < 150) setTimeout(poll, 4000); }
+      })();
+    }
+  </script>
+  <script type="module" src="/static/js/main.js" onerror="waitThenReload()"></script>
 </head>
 <body>
-  <div id="app"><p class="empty">Loading the market outlook…</p></div>
+  <div id="app"><p class="empty">Loading the market outlook… the free server may need up to a minute to wake up.</p></div>
   <noscript><p class="empty">Spike Watch needs JavaScript to draw its charts.</p></noscript>
 </body>
 </html>

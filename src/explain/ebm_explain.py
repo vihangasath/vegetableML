@@ -11,15 +11,23 @@ every explanation below is EXACT - not an approximation like SHAP/LIME on a blac
 
 from __future__ import annotations
 
-import matplotlib
+import numpy as np
+import pandas as pd
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
+from src.config import Config
+from src.models.ebm import EBM
 
-from src.config import Config  # noqa: E402
-from src.models.ebm import EBM  # noqa: E402
+
+def _plt():
+    """matplotlib is only needed to draw report figures, never when serving: import it lazily
+    (it costs ~0.4 s at full CPU, ~15 s on a 0.1-CPU instance)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    return plt
+
 
 CALENDAR_ITEM = {"item", "month", "week_of_year", "season", "monsoon_period"}
 
@@ -106,6 +114,7 @@ def shape_table(model: EBM, term: str) -> pd.DataFrame:
 
 
 def plot_shape(tab: pd.DataFrame, term: str, task: str, path) -> None:
+    plt = _plt()
     unit = "log-odds of spike" if task == "clf" else "log price ratio"
     fig, ax = plt.subplots(figsize=(6.5, 3.6))
     if "x_left" in tab:
@@ -140,6 +149,7 @@ def plot_shape(tab: pd.DataFrame, term: str, task: str, path) -> None:
 
 
 def plot_interaction(model: EBM, term: str, path) -> None:
+    plt = _plt()
     i = model.model.term_names_.index(term)
     d = model.model.explain_global().data(i)
     scores = np.asarray(d["scores"], float)
@@ -175,6 +185,7 @@ def seasonal_profile(model: EBM, rows: pd.DataFrame) -> pd.DataFrame:
 
 
 def plot_seasonal(prof: pd.DataFrame, path) -> None:
+    plt = _plt()
     fig, ax = plt.subplots(figsize=(8, 3.6))
     lim = np.nanmax(np.abs(prof.to_numpy())) or 1
     im = ax.imshow(prof.to_numpy(), aspect="auto", cmap="RdBu_r", vmin=-lim, vmax=lim)
@@ -188,6 +199,7 @@ def plot_seasonal(prof: pd.DataFrame, path) -> None:
 
 
 def plot_importance(imp: pd.DataFrame, title: str, path, top: int = 20) -> None:
+    plt = _plt()
     t = imp.head(top).iloc[::-1]
     fig, ax = plt.subplots(figsize=(7, 6))
     colors = np.where(t["kind"] == "interaction", "#E69F00", "#0072B2")
