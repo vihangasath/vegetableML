@@ -68,7 +68,7 @@ Update the checkbox and add a one-line note when done. Log decisions in `reports
 
 ### T12 · MLOps wiring (Day 11–12)
 - [x] `src/pipeline.py` + `make all`; MLflow registry for final models. — alias `production`.
-- [x] `train.yml` workflow with evaluation gate + artifacts; Dockerfile + compose. — run train.yml once from the Actions tab.
+- [x] `train.yml` workflow with evaluation gate + artifacts; Dockerfile + compose. — `docker compose up` verified (API + UI healthy, image 2 GB); run train.yml once from the Actions tab.
 - [x] Evidently drift report + retraining-policy simulation (`docs/07` §6–7). — empirical-null drift limit.
 - [ ] Deploy Streamlit (Community Cloud or HF Spaces); add URL to README. — **student action**: needs your account (entry file `src/app/streamlit_app.py`; it picks up `src/app/requirements.txt` (slim serving deps)).
 - **Accept:** green `train.yml` run on GitHub; `docker compose up` serves API + UI; public app URL works.
