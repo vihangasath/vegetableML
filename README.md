@@ -111,6 +111,8 @@ verified by `.github/workflows/deploy-verify.yml`, and kept warm by `uptime.yml`
 
 ## Data and licence
 
+**Dataset link / data card:** [`DATA_CARD.md`](DATA_CARD.md) — source, credit, record counts, columns and limitations. The data is not mine: the canonical source is [thiyangt/vegetablesSriLanka](https://github.com/thiyangt/vegetablesSriLanka), and I have not republished it elsewhere.
+
 Prices come from the `vegetablesSriLanka` dataset by Thiyanga S. Talagala, Thisuri Jayarathne and
 Priyanga Dilini Talagala (University of Sri Jayewardenepura), compiled from **Central Bank of Sri
 Lanka Daily Price Reports**, distributed under **GPL-3**
