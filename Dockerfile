@@ -1,4 +1,4 @@
-# Serving image: FastAPI (port 8000) and Streamlit UI (port 8501) from the same image.
+# Serving image: the web dashboard and the JSON API, both from one FastAPI process on port 8000.
 # Contains code + frozen artifacts only; no training data processing, no network calls at runtime.
 FROM python:3.11-slim
 
@@ -14,5 +14,5 @@ COPY models/ models/
 COPY reports/ reports/
 COPY data/raw/SOURCE.md data/raw/SOURCE.md
 
-EXPOSE 8000 8501
+EXPOSE 8000
 CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

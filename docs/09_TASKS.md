@@ -62,15 +62,15 @@ Update the checkbox and add a one-line note when done. Log decisions in `reports
 - [x] FastAPI endpoints from `docs/08` with pydantic schemas + tests (`TestClient`). — 9 API tests.
 - **Accept:** `make api`, `/docs` works, tests green.
 
-### T11 · Streamlit UI (Day 10–11)
-- [x] Six pages from `docs/08`. — headless AppTest covers every page × item.
+### T11 · Dashboard UI (Day 10–11) — rebuilt as a web dashboard
+- [x] Six pages from `docs/08`. — now seven dashboard pages; `tests/test_dashboard.py` covers every endpoint.
 - **Accept:** runs locally with `make app`; every page renders for every selected vegetable in Test.
 
 ### T12 · MLOps wiring (Day 11–12)
 - [x] `src/pipeline.py` + `make all`; MLflow registry for final models. — alias `production`.
 - [x] `train.yml` workflow with evaluation gate + artifacts; Dockerfile + compose. — `docker compose up` verified (API + UI healthy, image 2 GB); run train.yml once from the Actions tab.
 - [x] Evidently drift report + retraining-policy simulation (`docs/07` §6–7). — empirical-null drift limit.
-- [ ] Deploy Streamlit (Community Cloud or HF Spaces); add URL to README. — **student action**: needs your account (entry file `src/app/streamlit_app.py`; it picks up `src/app/requirements.txt` (slim serving deps)).
+- [ ] Deploy Streamlit (Community Cloud or HF Spaces); add URL to README. — **student action**: needs your account. The dashboard ships in the Docker image (port 8000); e.g. a Hugging Face Space with the Docker SDK.
 - **Accept:** green `train.yml` run on GitHub; `docker compose up` serves API + UI; public app URL works.
 
 ### T13 · Documentation (Day 13)

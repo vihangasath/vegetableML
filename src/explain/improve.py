@@ -238,6 +238,35 @@ def write(cfg: Config, table: pd.DataFrame, final_change: dict) -> None:
             "",
         ]
     cfg.path("reports/xai/improvement_log.md").write_text("\n".join(log), "utf-8")
+    structured = []
+    for i, r in table.iterrows():
+        row = {
+            "step": r["step"],
+            "kept": bool(r["kept"]),
+            "pr_auc": r["clf_pr_auc"],
+            "roc_auc": r["clf_roc_auc"],
+            "brier": r["clf_brier"],
+            "mae_ratio": r["reg_mae_ratio"],
+            "mase": r["reg_mase"],
+            "n_features": int(r["clf_n_features"]),
+        }
+        if i > 0:
+            st = STEPS[i - 1]
+            row |= {
+                k: st.get(k, "")
+                for k in (
+                    "title",
+                    "observation",
+                    "hypothesis",
+                    "change",
+                    "interpretation",
+                    "figure",
+                )
+            }
+        structured.append(row)
+    cfg.path("reports/xai/improvement_steps.json").write_text(
+        json.dumps(structured, indent=1), "utf-8"
+    )
     print("[improve] -> reports/tables/ebm_v1_vs_v2.md, reports/xai/improvement_log.md")
 
 

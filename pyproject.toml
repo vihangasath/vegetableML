@@ -15,10 +15,9 @@ pythonpath = ["."]
 
 [tool.ruff.lint.flake8-bugbear]
 # FastAPI's dependency injection idiom `p: Predictor = Depends(get_predictor)` is intentional.
-extend-immutable-calls = ["fastapi.Depends"]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
 
 [tool.ruff.lint.per-file-ignores]
 # Long user-facing strings (UI copy, Markdown report lines) read better unwrapped.
-"src/app/streamlit_app.py" = ["E501"]
 "src/explain/improve.py" = ["E501"]
 "src/evaluation/model_card.py" = ["E501"]

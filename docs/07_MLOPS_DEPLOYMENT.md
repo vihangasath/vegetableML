@@ -45,11 +45,11 @@ so steps can be rerun independently. CLI: `python -m src.pipeline --steps all`.
 - Endpoints: see `docs/08`. Pydantic request/response models, input validation (known item, date within data).
 - `GET /health` returns model version, data hash, training dates.
 
-### Streamlit (`src/app/streamlit_app.py`)
+### Web dashboard (`src/api/static/`, served by FastAPI; originally specified as Streamlit)
 - Reads precomputed predictions (`reports/predictions_test.parquet`) and explanation CSVs for speed;
   can also call the EBM directly for what-if.
-- Deploy target: **Streamlit Community Cloud** (connect GitHub repo, entry file `src/app/streamlit_app.py`) or
-  **Hugging Face Spaces** (Streamlit SDK). Model + data files must be in the repo (small).
+- Deploy target: any container host. The single Docker image runs the dashboard and API on port 8000
+  (e.g. **Hugging Face Spaces** with the Docker SDK, Render, Fly.io). Model + data files are in the repo (small).
 
 ### Docker
 - `Dockerfile`: python:3.11-slim, install requirements, copy `src/ models/ reports/ config.yaml`.

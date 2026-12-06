@@ -72,7 +72,7 @@ monotone constraint; redundant features → pruned; missing pattern → added in
 
 ## 11. MLOps story (demo order)
 GitHub repo → CI (lint, tests incl. leakage tests) → `train.yml` run with evaluation gate → MLflow runs + registry →
-Docker compose (API + UI) → deployed Streamlit URL → Evidently drift report → retraining policy simulation.
+Docker compose (dashboard + API) → deployed dashboard URL → Evidently drift report → retraining policy simulation.
 
 ## 12. Limitations to state honestly
 - No weather features unless enabled (then: approximate growing-area points, gridded data).

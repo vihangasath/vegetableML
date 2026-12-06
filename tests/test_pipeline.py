@@ -34,13 +34,3 @@ def test_gate_failure_exits_nonzero(tmp_path):
     # CI relies on this: a failing gate must stop the training workflow.
     with pytest.raises(SystemExit, match="FAILED"):
         _gate(_metrics(tmp_path, False))
-
-
-def test_streamlit_cloud_requirements_match_serving_requirements():
-    from src.config import ROOT
-
-    def pkgs(path):
-        lines = (ROOT / path).read_text().splitlines()
-        return {ln.split("#")[0].strip() for ln in lines if ln.strip() and not ln.startswith("#")}
-
-    assert pkgs("src/app/requirements.txt") == pkgs("requirements-serve.txt")

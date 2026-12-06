@@ -1,6 +1,6 @@
-# `docker compose up --build` -> API on http://localhost:8000/docs, UI on http://localhost:8501
+# `docker compose up --build` -> dashboard on http://localhost:8000, API docs on /docs
 services:
-  api:
+  app:
     build: .
     image: veg-price-spike:latest
     ports: ["8000:8000"]
@@ -10,8 +10,3 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-  ui:
-    image: veg-price-spike:latest
-    depends_on: [api]
-    ports: ["8501:8501"]
-    command: streamlit run src/app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true

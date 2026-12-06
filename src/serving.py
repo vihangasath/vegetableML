@@ -1,4 +1,4 @@
-"""Shared inference layer for the API (FastAPI) and the UI (Streamlit).
+"""Shared inference layer for the API (FastAPI) and the web dashboard.
 
 Loads the frozen artifacts once: EBM classifier + regressor, conformal quantiles, metadata, and
 ``models/serving_features.parquet`` (the feature rows for every (item, trading day), so the app

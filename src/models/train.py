@@ -392,7 +392,6 @@ def write_metadata(cfg: Config, meta: dict) -> Path:
         "evidently",
         "shap",
         "fastapi",
-        "streamlit",
     ]
     meta |= {
         "model_version": cfg.model_version,

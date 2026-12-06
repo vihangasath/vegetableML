@@ -263,7 +263,16 @@ def evaluate(cfg: Config, block: str = "test") -> dict:
         lo, hi = conformal.intervals(conf, pt["ratio_pred"].to_numpy(), a)
         pt[f"lo_{lvl}"], pt[f"hi_{lvl}"] = pt["m_t"] * np.exp(lo), pt["m_t"] * np.exp(hi)
     pt["top_reasons"] = top3
+    # adaptive (ACI) 80% band, in price space, for the dashboard's rolling-coverage view
+    m_reg = reg_rows["m_t"]
+    pt["lo_80_aci"] = (m_reg * np.exp(pd.Series(bands[0.2][2], index=reg_rows.index))).reindex(
+        pt.index
+    )
+    pt["hi_80_aci"] = (m_reg * np.exp(pd.Series(bands[0.2][3], index=reg_rows.index))).reindex(
+        pt.index
+    )
     pt.to_parquet(cfg.path("reports/predictions_test.parquet"), index=False)
+    export_curves(cfg, clf_rows, scores)
 
     figures(cfg, clf_rows, reg_rows, scores, preds, bands, models, pt)
     tables(cfg, out)
@@ -355,6 +364,36 @@ def tables(cfg: Config, out: dict) -> None:
         + "\n",
         "utf-8",
     )
+
+
+def _thin(*arrays, n: int = 160):
+    """Downsample parallel curve arrays to ~n evenly spaced points (keeps first and last)."""
+    k = len(arrays[0])
+    idx = np.unique(np.linspace(0, k - 1, min(n, k)).astype(int))
+    return [np.round(np.asarray(a, float)[idx], 4).tolist() for a in arrays]
+
+
+def export_curves(cfg: Config, clf_rows, scores) -> None:
+    """PR / ROC / calibration curves per classifier -> reports/curves.json (dashboard charts)."""
+    y = clf_rows["y_spike"].to_numpy(int)
+    out = {"base_rate": float(y.mean()), "models": {}}
+    for key, (s, _) in scores.items():
+        p, r, _ = precision_recall_curve(y, s)
+        fpr, tpr, _ = roc_curve(y, s)
+        entry = {
+            "name": _name(key),
+            "pr": dict(zip(("recall", "precision"), _thin(r, p), strict=True)),
+            "roc": dict(zip(("fpr", "tpr"), _thin(fpr, tpr), strict=True)),
+        }
+        probabilistic = key not in ("naive_persistence_clf", "seasonal_naive_clf")
+        if probabilistic:
+            fr, mp = calibration_curve(y, s, n_bins=10, strategy="quantile")
+            entry["calibration"] = {
+                "predicted": np.round(mp, 4).tolist(),
+                "observed": np.round(fr, 4).tolist(),
+            }
+        out["models"][key] = entry
+    cfg.path("reports/curves.json").write_text(json.dumps(out), encoding="utf-8")
 
 
 def figures(cfg, clf_rows, reg_rows, scores, preds, bands, models, pt) -> None:

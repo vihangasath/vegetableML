@@ -39,7 +39,7 @@ explainable-AI (XAI) features, a deployed interface, and an MLOps pipeline on Gi
 | Post-hoc XAI (for comparison) | `shap` on the Random Forest baseline |
 | Tracking | MLflow (local file store `mlruns/`) |
 | API | FastAPI + uvicorn |
-| UI | Streamlit |
+| UI | Web dashboard (vanilla JS + Plotly.js, served by FastAPI from `src/api/static/`) |
 | CI/CD | GitHub Actions |
 | Packaging | Docker (+ docker-compose for api + ui) |
 | Monitoring | Evidently (data drift report, train vs test) |
@@ -86,7 +86,7 @@ veg-price-spike/
 │   ├── monitoring/drift.py     # Evidently report
 │   ├── pipeline.py             # orchestrates end-to-end run, logs to MLflow
 │   ├── api/main.py             # FastAPI service
-│   └── app/streamlit_app.py    # UI
+│   └── api/static/             # dashboard front end (index.html, app.css, js/pages/*)
 ├── models/                     # saved artifacts: ebm_clf.pkl, ebm_reg.pkl, conformal.pkl, metadata.json
 ├── reports/                    # metrics.json, tables (csv/md), figures (png), drift.html, model_card.md
 ├── notebooks/                  # EDA only; production logic lives in src/
@@ -98,7 +98,9 @@ Added during implementation (beyond the target layout above):
 `src/models/base.py` (common model interface), `src/models/train.py` (CV + final fits + registry),
 `src/tracking.py` (MLflow on SQLite `mlflow.db`), `src/serving.py` (shared API/UI inference),
 `src/explain/improve.py` (v1 → v2 loop, `make improve`), `src/evaluation/model_card.py`,
-`requirements-serve.txt` (+ identical `src/app/requirements.txt` for Streamlit Cloud).
+`src/api/dashboard.py` (dashboard data endpoints `/api/*`), `src/api/static/` (front end),
+`src/features/labels.py` (plain-language names), `requirements-serve.txt`. The original Streamlit UI was
+replaced by the dashboard (see `reports/DECISIONS.md`).
 Decision thresholds come from walk-forward out-of-fold predictions, not Calibration — see
 `reports/DECISIONS.md`.
 
@@ -112,7 +114,7 @@ make train      # EBM + baselines, logged to MLflow, artifacts -> models/
 make evaluate   # metrics + plots -> reports/
 make explain    # XAI outputs -> reports/figures, reports/xai/
 make drift      # Evidently -> reports/drift.html
-make app        # streamlit run src/app/streamlit_app.py
+make app        # dashboard + API on http://localhost:8000
 make api        # uvicorn src.api.main:app --reload
 make all        # data -> features -> train -> evaluate -> explain -> drift
 make test       # pytest
@@ -139,7 +141,7 @@ make test       # pytest
 | `docs/05_EVALUATION.md` | Metrics, CV protocol, test protocol, stress tests |
 | `docs/06_EXPLAINABILITY.md` | XAI outputs + the explanation-driven improvement loop |
 | `docs/07_MLOPS_DEPLOYMENT.md` | MLflow, CI/CD, Docker, deployment, drift |
-| `docs/08_UI_SPEC.md` | Streamlit pages + FastAPI endpoints |
+| `docs/08_UI_SPEC.md` | Dashboard pages + FastAPI endpoints |
 | `docs/09_TASKS.md` | The ordered task list with acceptance criteria |
 | `docs/10_VIVA_NOTES.md` | Theory to explain in the viva (EBM vs RF etc.) |
 

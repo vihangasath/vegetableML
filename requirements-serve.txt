@@ -1,4 +1,4 @@
-# Minimal runtime for serving (Docker image, Streamlit Cloud): inference + UI only.
+# Minimal runtime for serving (Docker image): the dashboard + API, inference only.
 # Training/monitoring libraries (mlflow, shap, evidently, pytest...) are NOT needed here.
 pandas>=2.2,<3
 numpy>=1.26
@@ -10,7 +10,5 @@ interpret>=0.6
 joblib>=1.3
 fastapi>=0.110
 uvicorn>=0.29
-streamlit>=1.35
-plotly>=5.20
 matplotlib>=3.8   # imported by the explanation module
 tabulate>=0.9

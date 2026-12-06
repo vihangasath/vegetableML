@@ -1,6 +1,12 @@
 # 08 — Interface Specification
 
-## Streamlit app (`src/app/streamlit_app.py`)
+> **Implementation note (2026-12-06):** the pages below were first built in Streamlit and then replaced by
+> a web dashboard served by FastAPI (`src/api/static/`, data from `src/api/dashboard.py`). Pages map as:
+> Forecast → **Overview** (market board + focused vegetable), Why? + What-if → **Explain & what-if**,
+> Model insights → **What the model learned**, Performance → **Performance** and **Track record**,
+> drift/policy → **Monitoring**, About → **About**. The Streamlit text is kept as the original spec.
+
+## Dashboard (originally specified as a Streamlit app)
 Sidebar (global): vegetable selector, date selector (limited to Test period by default; toggle to allow
 any date in data), model version shown (from `metadata.json`), link to GitHub repo.
 

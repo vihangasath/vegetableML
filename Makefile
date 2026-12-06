@@ -43,10 +43,10 @@ improve:  ## explanation-driven loop: EBM v1 vs v2 on walk-forward CV
 all:  ## data -> features -> train -> evaluate -> explain -> drift -> gate
 	$(PY) -m src.pipeline --steps all
 
-app:  ## Streamlit UI on :8501
-	$(PY) -m streamlit run src/app/streamlit_app.py
+app:  ## dashboard + API on http://localhost:8000
+	$(PY) -m uvicorn src.api.main:app --port 8000
 
-api:  ## FastAPI on :8000
+api:  ## same service with auto-reload (development)
 	$(PY) -m uvicorn src.api.main:app --reload
 
 docker:  ## build + start API (:8000) and UI (:8501) containers

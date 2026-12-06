@@ -41,7 +41,7 @@ together with a price forecast and an honest uncertainty interval.
 | Choose a model NOT covered in lectures | **Explainable Boosting Machine (EBM)** — a boosted Generalised Additive Model (GA²M). Lectures covered linear/logistic regression, SVM, trees, bagging, random forest only |
 | Learn a new model | Report + viva section on GAMs, cyclic boosting, interaction detection (FAST), and conformal prediction (`docs/10`) |
 | Train + all sorts of evaluation metrics | Walk-forward CV + held-out most-recent test period; classification, regression, probabilistic, interval and event metrics (`docs/05`) |
-| Deploy (GitHub), design interfaces | Public GitHub repo; Streamlit UI deployed (Streamlit Community Cloud or HF Spaces); FastAPI service in Docker (`docs/07`, `docs/08`) |
+| Deploy (GitHub), design interfaces | Public GitHub repo; web dashboard deployed (Docker image on HF Spaces or similar); FastAPI service in Docker (`docs/07`, `docs/08`) |
 | Full ML model running using MLOps (viva) | MLflow tracking, GitHub Actions CI + training pipeline with evaluation gate, Docker, Evidently drift report, `make all` reproducibility |
 | Models improved with explainable features | Explanation-driven iteration: v1 → inspect EBM shape functions → fix features/constraints/interactions → v2 with measured gain (`docs/06`) |
 | Explainable AI features | Global term importances, shape functions, pairwise interaction heatmaps, local per-prediction explanations, what-if analysis, SHAP comparison on RF baseline |

@@ -8,7 +8,7 @@ make setup            # .venv with requirements
 make all              # optional: regenerate everything (~30 min); artifacts are already committed
 docker compose build  # pre-build the image so the demo starts instantly
 ```
-Open tabs: GitHub repo → Actions; `make mlflow` (http://localhost:5000); the deployed Streamlit URL.
+Open tabs: GitHub repo → Actions; `make mlflow` (http://localhost:5000); the deployed dashboard URL.
 
 ## 1. Problem + data (1 min)
 - README top section: 1-week-ahead spike warning at Dambulla; CBSL data via `vegetablesSriLanka`.
@@ -39,10 +39,12 @@ Open tabs: GitHub repo → Actions; `make mlflow` (http://localhost:5000); the d
 
 ## 6. Live app (2 min)
 ```bash
-docker compose up     # API http://localhost:8000/docs · UI http://localhost:8501
+docker compose up     # dashboard http://localhost:8000 · API docs http://localhost:8000/docs
 ```
-- UI: pick Beans, 2025-12-01 → Forecast (risk badge, interval) → Why? (waterfall adds up exactly)
-  → What-if (move "today's ratio" slider, see exact log-odds change) → Performance → drift.
+- Dashboard: Overview (set the date to 2025-12-08, a week after Cyclone Ditwah: the whole market board turns red,
+  and the × marks show what prices really did) → click a vegetable → Explain & what-if (waterfall adds up exactly;
+  move "Price today vs 4-week median" and watch the risk change) → Track record → What the model learned →
+  Performance (EBM is highlighted, not hidden) → Monitoring.
 - API `/docs`: try `POST /predict` and `POST /explain`.
 
 ## 7. Monitoring (0.5 min)

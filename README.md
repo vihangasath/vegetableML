@@ -12,6 +12,8 @@ to spike, with a price forecast and an honest uncertainty interval.
   inference (ACI) for the drifting post-cyclone period.
 - **Evaluation:** walk-forward CV with embargo, a single untouched Test block, naive + lecture
   baselines (logistic, linear/ridge, SVM, random forest), block-bootstrap CIs, stress slices.
+- **Dashboard:** a web app (Overview market board, Explain & what-if, Track record, Model insights,
+  Performance, Monitoring) served by the same FastAPI process; light/dark, mobile-friendly, offline.
 - **MLOps:** `make all` reproduces everything; MLflow tracking + model registry; GitHub Actions
   CI (lint + leakage tests) and a training workflow with an evaluation gate; Docker (API + UI);
   Evidently drift report and a simulated retraining policy.
@@ -63,7 +65,7 @@ flowchart LR
     G --> J{evaluation gate}
     F --> K[(models/ + MLflow registry)]
     K --> L[FastAPI :8000]
-    K --> M[Streamlit UI :8501]
+    K --> M[Web dashboard :8000<br/>same FastAPI process]
 ```
 
 ## Quickstart
@@ -71,11 +73,10 @@ flowchart LR
 ```bash
 make venv && make setup   # Python 3.11 virtualenv + dependencies
 make all                  # data -> features -> train -> evaluate -> explain -> drift -> gate (~30 min)
-make app                  # Streamlit UI on http://localhost:8501
-make api                  # FastAPI on http://localhost:8000/docs
+make app                  # dashboard on http://localhost:8000 (API docs at /docs)
 make test                 # unit tests (incl. leakage tests)
 make mlflow               # MLflow UI on http://localhost:5000
-docker compose up --build # API + UI in containers
+docker compose up --build # dashboard + API in one container
 make help                 # every command
 ```
 
@@ -93,7 +94,7 @@ and `docker compose up` work straight after cloning, without retraining.
 | `src/evaluation/` | metrics, walk-forward CV, Test report + gate, model card |
 | `src/explain/` | EBM explanations, SHAP on RF, explanation-driven v1 → v2 loop |
 | `src/monitoring/drift.py` | Evidently drift + retraining-policy simulation |
-| `src/api/`, `src/app/`, `src/serving.py` | FastAPI, Streamlit, shared inference layer |
+| `src/api/`, `src/serving.py` | FastAPI service, web dashboard (`src/api/static/`), shared inference layer |
 | `reports/` | data profile, decisions log, tables, figures, metrics.json, model card |
 | `docs/` | project brief, design docs, task plan, viva notes, demo script |
 

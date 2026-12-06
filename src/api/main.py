@@ -6,12 +6,16 @@ All endpoints answer from frozen artifacts (models/ + reports/); nothing is fetc
 from __future__ import annotations
 
 import datetime as dt
-from functools import lru_cache
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from src.api import dashboard
+from src.api.deps import get_predictor
+from src.config import ROOT
 from src.serving import PredictionError, Predictor
 
 app = FastAPI(
@@ -20,11 +24,6 @@ app = FastAPI(
     "explained by an Explainable Boosting Machine.",
     version="1.0",
 )
-
-
-@lru_cache(maxsize=1)
-def get_predictor() -> Predictor:
-    return Predictor()
 
 
 # ------------------------------------------------------------------ schemas
@@ -130,3 +129,25 @@ def whatif(q: WhatIfQuery, p: Predictor = Depends(get_predictor)):
 @app.get("/metrics")
 def metrics(p: Predictor = Depends(get_predictor)):
     return p.metrics()
+
+
+# ------------------------------------------------------------------ web dashboard
+
+app.include_router(dashboard.router)
+_static = dashboard.static_dir()
+app.mount("/static", StaticFiles(directory=_static), name="static")
+if (ROOT / "reports/figures").exists():
+    app.mount("/figures", StaticFiles(directory=ROOT / "reports/figures"), name="figures")
+
+
+@app.get("/", include_in_schema=False)
+def dashboard_page():
+    return FileResponse(_static / "index.html")
+
+
+@app.get("/drift-report", include_in_schema=False)
+def drift_report():
+    path = ROOT / "reports/drift.html"
+    if not path.exists():
+        raise HTTPException(404, "run `make drift` first")
+    return FileResponse(path)
