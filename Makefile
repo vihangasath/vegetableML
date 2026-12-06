@@ -52,7 +52,7 @@ app:  ## dashboard + API on http://localhost:8000
 api:  ## same service with auto-reload (development)
 	$(PY) -m uvicorn src.api.main:app --reload
 
-docker:  ## build + start API (:8000) and UI (:8501) containers
+docker:  ## build + start dashboard + API (:8000)
 	docker compose up --build
 
 mlflow:  ## MLflow UI on :5000 (experiments, runs, model registry)
