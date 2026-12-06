@@ -99,7 +99,8 @@ Added during implementation (beyond the target layout above):
 `src/tracking.py` (MLflow on SQLite `mlflow.db`), `src/serving.py` (shared API/UI inference),
 `src/explain/improve.py` (v1 → v2 loop, `make improve`), `src/evaluation/model_card.py`,
 `src/api/dashboard.py` (dashboard data endpoints `/api/*`), `src/api/static/` (front end),
-`src/features/labels.py` (plain-language names), `requirements-serve.txt`. The original Streamlit UI was
+`src/features/labels.py` (plain-language names), `src/seasonal.py` (seasonal outlook for a future year,
+`make outlook`; analogue-days method, see its docstring), `requirements-serve.txt`. The original Streamlit UI was
 replaced by the dashboard (see `reports/DECISIONS.md`).
 Decision thresholds come from walk-forward out-of-fold predictions, not Calibration — see
 `reports/DECISIONS.md`.

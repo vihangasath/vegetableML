@@ -12,8 +12,8 @@ to spike, with a price forecast and an honest uncertainty interval.
   inference (ACI) for the drifting post-cyclone period.
 - **Evaluation:** walk-forward CV with embargo, a single untouched Test block, naive + lecture
   baselines (logistic, linear/ridge, SVM, random forest), block-bootstrap CIs, stress slices.
-- **Dashboard:** a web app (Overview market board, Explain & what-if, Track record, Model insights,
-  Performance, Monitoring) served by the same FastAPI process; light/dark, mobile-friendly, offline.
+- **Dashboard:** a web app (Overview market board, a seasonal **Next year** outlook, Explain & what-if,
+  Track record, Model insights, Performance, Monitoring) served by the same FastAPI process; light/dark, mobile-friendly, offline.
 - **MLOps:** `make all` reproduces everything; MLflow tracking + model registry; GitHub Actions
   CI (lint + leakage tests) and a training workflow with an evaluation gate; Docker (API + UI);
   Evidently drift report and a simulated retraining policy.

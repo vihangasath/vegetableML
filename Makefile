@@ -4,7 +4,7 @@
 VENV := .venv
 PY   := $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/python,python)
 
-.PHONY: help venv setup data features train evaluate explain drift gate improve all app api test lint format clean docker mlflow
+.PHONY: help venv setup data features train evaluate explain drift gate outlook improve all app api test lint format clean docker mlflow
 
 help:  ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
@@ -36,6 +36,9 @@ drift:  ## Evidently -> reports/drift.html
 
 gate:  ## fail if EBM does not beat naive / MASE >= 1 / coverage too low
 	$(PY) -m src.pipeline --steps gate
+
+outlook:  ## seasonal outlook for next year -> reports/seasonal_outlook.json
+	$(PY) -m src.seasonal
 
 improve:  ## explanation-driven loop: EBM v1 vs v2 on walk-forward CV
 	$(PY) -m src.explain.improve

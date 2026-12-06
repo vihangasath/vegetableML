@@ -169,6 +169,13 @@ class GateConfig(_Section):
     min_calib_coverage_80: float = Field(ge=0, le=1)
 
 
+class OutlookConfig(_Section):
+    year: int = Field(ge=2000)
+    window_days: int = Field(ge=1, le=60)
+    n_states: int = Field(ge=10)
+    watch_ratio: float = Field(gt=1.0)
+
+
 class MonitoringConfig(_Section):
     drift_quantile: float = Field(gt=0, lt=1)
     coverage_drop: float = Field(ge=0, le=1)
@@ -194,6 +201,7 @@ class Config(_Section):
     conformal: ConformalConfig
     ui: UIConfig
     gate: GateConfig
+    outlook: OutlookConfig
     monitoring: MonitoringConfig
     mlflow: MLflowConfig
 

@@ -47,10 +47,12 @@ def _evaluate(cfg: Config) -> None:
 
 
 def _explain(cfg: Config) -> None:
+    from src import seasonal
     from src.explain import ebm_explain, shap_rf
 
     ebm_explain.run(cfg)
     shap_rf.run(cfg)
+    seasonal.run(cfg)  # seasonal outlook for the configured future year
 
 
 def _drift(cfg: Config) -> None:

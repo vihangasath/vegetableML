@@ -473,6 +473,15 @@ def monitoring(p: Predictor = Depends(get_predictor)):
     )
 
 
+@router.get("/seasonal")
+def seasonal():
+    """Seasonal outlook for next year (built by `make explain` / `python -m src.seasonal`)."""
+    d = _read_json("reports/seasonal_outlook.json")
+    if d is None:
+        raise HTTPException(404, "run `make explain` (or `python -m src.seasonal`) first")
+    return respond(d)
+
+
 @router.get("/about")
 def about(p: Predictor = Depends(get_predictor)):
     card = ROOT / "reports/model_card.md"

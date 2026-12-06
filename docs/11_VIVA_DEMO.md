@@ -43,7 +43,7 @@ docker compose up     # dashboard http://localhost:8000 · API docs http://local
 ```
 - Dashboard: Overview (set the date to 2025-12-08, a week after Cyclone Ditwah: the whole market board turns red,
   and the × marks show what prices really did) → click a vegetable → Explain & what-if (waterfall adds up exactly;
-  move "Price today vs 4-week median" and watch the risk change) → Track record → What the model learned →
+  move "Price today vs 4-week median" and watch the risk change) → Next year (seasonal outlook: what it is, and why it is not a daily forecast) → Track record → What the model learned →
   Performance (EBM is highlighted, not hidden) → Monitoring.
 - API `/docs`: try `POST /predict` and `POST /explain`.
 

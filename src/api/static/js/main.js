@@ -3,6 +3,7 @@ import { h, $, api, icon, ymd, ymdShort, riskColor } from "./lib.js";
 
 const PAGES = [
   { id: "overview", label: "Overview", icon: "overview", filters: { item: true, date: true } },
+  { id: "nextyear", label: "Next year", icon: "calendar", filters: { item: true, dots: false } },
   { id: "explain", label: "Explain & what-if", icon: "explain", filters: { item: true, date: true } },
   { id: "record", label: "Track record", icon: "record", filters: { item: true } },
   { id: "insights", label: "What the model learned", icon: "insights", filters: {} },
@@ -81,7 +82,7 @@ function buildTopbar() {
   bar.append(themeButton());
   if (page.filters.date) bar.append(dateControls());
   // colour the chips by risk for the chosen date (non-blocking)
-  if (page.filters.item && S.date) outlook(S.date).then((o) => {
+  if (page.filters.item && page.filters.dots !== false && S.date) outlook(S.date).then((o) => {
     for (const r of o.rows) {
       const chip = bar.querySelector(`[data-item="${r.item}"] .dot`);
       if (chip) chip.style.background = riskColor(r.risk_band);

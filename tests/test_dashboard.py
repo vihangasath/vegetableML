@@ -17,6 +17,7 @@ ARTIFACTS = [
     "reports/predictions_test.parquet",
     "reports/metrics.json",
     "reports/curves.json",
+    "reports/seasonal_outlook.json",
 ]
 needs_artifacts = pytest.mark.skipif(
     not all((ROOT / a).exists() for a in ARTIFACTS), reason="run `make all` first"
@@ -56,7 +57,16 @@ def test_index_and_static_assets_are_served(client):
         "/static/vendor/plotly.min.js",
     ]:
         assert client.get(path).status_code == 200, path
-    for page in ["overview", "explain", "record", "insights", "performance", "monitoring", "about"]:
+    for page in [
+        "overview",
+        "nextyear",
+        "explain",
+        "record",
+        "insights",
+        "performance",
+        "monitoring",
+        "about",
+    ]:
         assert client.get(f"/static/js/pages/{page}.js").status_code == 200, page
 
 
@@ -175,3 +185,25 @@ def test_about_includes_model_card_and_decisions(client):
     a = client.get("/api/about").json()
     assert "Model card" in a["model_card"] and "Decisions log" in a["decisions"]
     assert len(a["meta"]["data_sha256"]) == 64
+
+
+@needs_artifacts
+def test_seasonal_outlook_payload_is_complete_and_sensible(client, ctx):
+    o = client.get("/api/seasonal").json()
+    assert o["year"] > int(ctx["latest_date"][:4])  # it is about a FUTURE year
+    assert o["data_end"] == ctx["latest_date"] or o["data_end"] >= ctx["latest_date"]
+    assert {e["label"] for e in o["events"]} >= {"New Year", "Vesak"}
+    assert set(o["items"]) == {i["name"] for i in ctx["items"]}
+    for name, it in o["items"].items():
+        w = it["weekly"]
+        assert len(w["start"]) == len(w["mean"]) == len(w["p25"]) == len(w["p75"]) >= 50, name
+        assert all(0 <= m <= 1 for m in w["mean"]) and all(
+            lo <= hi for lo, hi in zip(w["p25"], w["p75"], strict=True)
+        )
+        assert [m["month"] for m in it["months"]] == list(range(1, 13))
+        for win in it["windows"]:
+            assert (
+                win["start"] < win["end"] and win["vs_average"] >= o["method"]["watch_ratio"] - 1e-9
+            )
+    assert 0 <= o["backtest"]["predicted_rate"] <= 1 and o["backtest"]["pairs"] > 10
+    assert "NaN" not in client.get("/api/seasonal").text

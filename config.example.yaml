@@ -91,6 +91,12 @@ gate:
   max_mase: 1.0
   min_calib_coverage_80: 0.70
 
+outlook:                    # seasonal outlook for a future year (src/seasonal.py)
+  year: 2027
+  window_days: 10           # analogue days: same time of year +/- 10 days in earlier years
+  n_states: 120             # analogue days sampled per (vegetable, day)
+  watch_ratio: 1.3          # a "watch window" = weeks at >= 1.3x the vegetable's yearly average
+
 monitoring:                 # retraining policy (docs/07 section 7)
   drift_quantile: 0.95      # retrain if a month's drift score > 95th pct of Train months (empirical null)
   coverage_drop: 0.10       # ... or rolling 60-day 80% coverage < 70%
