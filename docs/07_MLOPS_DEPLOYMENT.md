@@ -13,8 +13,8 @@ Goal for the viva: show a **reproducible, automated, monitored** pipeline — no
 - Local file store `mlruns/` (gitignored). Experiment names: `veg-spike-cv`, `veg-spike-final`.
 - Log per run: params (model, hyperparams, features groups, threshold, horizon), metrics (all of `docs/05`),
   artifacts (figures, tables, model pickles), tags (git commit, data hash, `use_weather`).
-- Register the final EBMs in the MLflow model registry (`veg_spike_ebm_clf`, `veg_spike_ebm_reg`) with stage
-  `Production` for the chosen version — show this in the viva (`mlflow ui`).
+- Register the final EBMs in the MLflow model registry (`veg_spike_ebm_clf`, `veg_spike_ebm_reg`) with alias
+  `production` (MLflow ≥ 2.9 replaced stages with aliases) for the chosen version — show this in the viva (`mlflow ui`).
 
 ## 3. Pipeline orchestration — `src/pipeline.py`
 Steps (each also a Make target): `load → clean → features → split → tune(CV) → fit final → conformalize →
@@ -53,8 +53,8 @@ so steps can be rerun independently. CLI: `python -m src.pipeline --steps all`.
 
 ### Docker
 - `Dockerfile`: python:3.11-slim, install requirements, copy `src/ models/ reports/ config.yaml`.
-- `docker-compose.yml`: `api` (port 8000) and `ui` (port 8501) services from the same image.
-- Viva demo: `docker compose up` → open UI → pick vegetable → show forecast + explanation.
+- `docker-compose.yml`: one `app` service; dashboard and API are served together on port 8000 (the Streamlit UI on 8501 was replaced).
+- Viva demo: `docker compose up` → open http://localhost:8000 → pick vegetable → show forecast + explanation.
 
 ## 6. Monitoring — Evidently (`src/monitoring/drift.py`)
 - Data drift report: reference = Train features, current = Test features → `reports/drift.html`.

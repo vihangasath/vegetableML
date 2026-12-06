@@ -10,7 +10,7 @@ Model version **v2** · git `a7eb373` · data SHA-256 `848eac65102e…`
 ## Model
 - Explainable Boosting Machine (`interpret`): classifier (spike) + regressor (log price ratio).
 - Features: 32 (own-price dynamics, Pettah/retail spreads, cross-vegetable baskets, Sri Lankan holiday/Poya/festival/season calendar, item). No weather.
-- Tuned by walk-forward CV on Train; decision threshold 0.293 chosen on Calibration (max F1); split-conformal intervals calibrated on Calibration.
+- Tuned by walk-forward CV on Train; decision threshold 0.293 chosen as max F1 on walk-forward out-of-fold predictions (Train); split-conformal intervals calibrated on Calibration.
 
 ## Data
 - `vegetablesSriLanka` (Talagala, Jayarathne & Talagala, GPL-3) from CBSL Daily Price Reports; items: Brinjal, Tomato, Cabbage, Beans, Pumpkin, Carrot.
@@ -40,7 +40,7 @@ Model version **v2** · git `a7eb373` · data SHA-256 `848eac65102e…`
 - No weather features (gated pending lecturer approval); supply shocks are seen only through prices.
 - Nominal prices; market closures leave gaps (≤2 days forward-filled, longer gaps left missing).
 - Distribution shift: Test follows Cyclone Ditwah (Nov 2025); spike rate differs strongly between Train/Calibration/Test. Drifted features Train → Test: 23 of 32 (data-driven features: 83%).
-- The decision threshold was tuned on a calm Calibration period (few spikes).
+- The decision threshold comes from out-of-fold predictions on Train (the calm Calibration period, ~46 spikes, was rejected as too noisy); the Calibration-optimal value is kept only as a sensitivity check.
 - One data-entry outlier fix uses the next day's price (mild look-ahead in cleaning only).
 - No new data is fetched: retraining is demonstrated (simulated), not live.
 

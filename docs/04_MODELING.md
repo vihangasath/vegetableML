@@ -71,8 +71,9 @@ SVM on large data can be slow — if Train > ~50k rows, subsample for tuning and
 to discuss the accuracy-vs-readability trade-off. Not required.
 
 ## Decision threshold (classifier)
-Choose the probability threshold on the **Calibration** block, maximising F1 (also report the
-threshold for precision ≥ 0.6). Freeze it before touching Test.
+**Implemented:** choose the probability threshold as the max-F1 point on pooled walk-forward out-of-fold predictions
+on Train (also report the threshold for precision ≥ 0.6). The Calibration block (6.8 % spikes, ~46 positives) was
+rejected as too small and calm; its optimum is stored as a sensitivity check (`reports/DECISIONS.md`). Freeze before touching Test.
 
 ## Artifacts (`models/`)
 `ebm_clf.pkl`, `ebm_reg.pkl`, `conformal.pkl` (q values / MAPIE object), `baselines/*.pkl`,

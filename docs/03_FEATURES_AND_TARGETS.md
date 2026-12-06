@@ -14,7 +14,7 @@ confirm from the data profile and set `h` so it spans ~7 calendar days).
 | `y_ratio` | `log(p_{t+h} / m_t)` | regression target |
 | `y_spike` | `1 if p_{t+h} / m_t > spike_threshold else 0` | classification target |
 
-- `spike_threshold` default **1.30** (config). In T3, report the positive rate per item for 1.20 / 1.30 / 1.50
+- `spike_threshold` was planned as 1.30 but the T3 rule selected **1.50** (Train spike rate 17.2 %; 1.30 gave 25.8 %); see `reports/DECISIONS.md`. In T3, report the positive rate per item for 1.20 / 1.30 / 1.50
   and choose a threshold giving roughly 8–20% positives overall; log the choice in `DECISIONS.md`.
 - Rows where `p_{t+h}` or `m_t` is NA are dropped from training/evaluation (not imputed).
 - Why ratio/log targets: prices roughly tripled through the 2022 economic crisis; ratios to a recent

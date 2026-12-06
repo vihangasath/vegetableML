@@ -64,7 +64,7 @@ Back this with the comparison tables (CV + Test).
 
 ## 9. Target design
 - Ratio to trailing 4-week median (log): removes inflation (2022 crisis), makes "spike" comparable across years/items.
-- Spike = future price > 1.3 × median (justify chosen threshold from positive-rate table).
+- Spike = future price > 1.5 × median (chosen on Train only: 1.2/1.3/1.5 gave 31.8/25.8/17.2 % positives; only 1.5 is in the 8–20 % range).
 
 ## 10. "Improved with explainable features" — what we did
 Walk through `reports/xai/improvement_log.md`: e.g. jagged shape → smoothed; wrong-direction effect →

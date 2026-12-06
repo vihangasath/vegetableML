@@ -44,7 +44,7 @@ def build(cfg: Config) -> str:
         f"- Features: {len(meta['features'])} (own-price dynamics, Pettah/retail spreads, "
         "cross-vegetable baskets, Sri Lankan holiday/Poya/festival/season calendar, item). No weather.",
         f"- Tuned by walk-forward CV on Train; decision threshold {_f(meta['models']['ebm_clf']['threshold'])} "
-        "chosen on Calibration (max F1); split-conformal intervals calibrated on Calibration.",
+        "chosen as max F1 on walk-forward out-of-fold predictions (Train); split-conformal intervals calibrated on Calibration.",
         "",
         "## Data",
         f"- `vegetablesSriLanka` (Talagala, Jayarathne & Talagala, GPL-3) from CBSL Daily Price Reports; "
@@ -89,7 +89,7 @@ def build(cfg: Config) -> str:
         f"between Train/Calibration/Test. Drifted features Train → Test: "
         f"{drift.get('n_drifted', '-')} of {drift.get('n_columns', '-')} "
         f"(data-driven features: {drift.get('monitored_drift_share', float('nan')):.0%}).",
-        "- The decision threshold was tuned on a calm Calibration period (few spikes).",
+        "- The decision threshold comes from out-of-fold predictions on Train (the calm Calibration period, ~46 spikes, was rejected as too noisy); the Calibration-optimal value is kept only as a sensitivity check.",
         "- One data-entry outlier fix uses the next day's price (mild look-ahead in cleaning only).",
         "- No new data is fetched: retraining is demonstrated (simulated), not live.",
         "",

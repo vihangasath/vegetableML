@@ -20,7 +20,7 @@ together with a price forecast and an honest uncertainty interval.
 
 ## Prediction tasks
 1. **Classification — Spike warning:** will the price in `h` trading days (~1 week) exceed
-   `spike_threshold × trailing median`? (default threshold 1.30, see `docs/03`)
+   `spike_threshold × trailing median`? (implemented threshold 1.50, chosen on Train only; see `docs/03` and `reports/DECISIONS.md`)
 2. **Regression — Price ratio forecast:** log of (price in `h` trading days / trailing median),
    converted back to Rs./kg for display, with a conformal prediction interval.
 
