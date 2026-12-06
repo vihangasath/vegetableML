@@ -3,6 +3,9 @@
 [![CI](https://github.com/vihangasath/vegetableML/actions/workflows/ci.yml/badge.svg)](https://github.com/vihangasath/vegetableML/actions/workflows/ci.yml)
 [![Train](https://github.com/vihangasath/vegetableML/actions/workflows/train.yml/badge.svg)](https://github.com/vihangasath/vegetableML/actions/workflows/train.yml)
 
+**Live app:** https://spike-watch.onrender.com (API docs at `/docs`; the free instance can take ~3 min to wake)
+**Code:** https://github.com/vihangasath/vegetableML
+
 A **1-week-ahead, explainable warning** that a vegetable's wholesale price at Dambulla is about
 to spike, with a price forecast and an honest uncertainty interval.
 
@@ -58,7 +61,7 @@ flowchart LR
     B --> C[clean<br/>trading-day grid, outliers, ≤2-day ffill]
     C --> D[targets + features<br/>y_spike, y_ratio, 33 features A–E]
     D --> E[walk-forward CV<br/>baselines + EBM grid]
-    E --> F[final fit on Train<br/>threshold, conformal on Calibration]
+    E --> F[final fit on Train<br/>threshold from out-of-fold preds, conformal on Calibration]
     F --> G[Test evaluation once<br/>metrics.json, tables, figures]
     F --> H[XAI<br/>shapes, interactions, SHAP vs EBM]
     G --> I[drift + retraining policy<br/>Evidently]
@@ -79,6 +82,8 @@ make mlflow               # MLflow UI on http://localhost:5000
 docker compose up --build # dashboard + API in one container
 make help                 # every command
 ```
+
+A step-by-step training walk-through is in `notebooks/01_training.ipynb` (kernel: the project `.venv`; ~5 min); a full written report is `docs/Project_Report.pdf`.
 
 Trained artifacts (`models/`) and reports (`reports/`) are committed, so `make app`, `make api`
 and `docker compose up` work straight after cloning, without retraining.
