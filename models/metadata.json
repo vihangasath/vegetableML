@@ -6,12 +6,12 @@
         "C": 0.1
       },
       "train_rows": 11638,
-      "fit_seconds": 0.1,
-      "threshold": 0.6746585800194199,
+      "fit_seconds": 0.7,
+      "threshold": 0.6746585800195086,
       "rule": "max F1 on walk-forward out-of-fold predictions (Train)",
       "oof_f1": 0.5911949685534591,
-      "threshold_precision_0.6": 0.7312355821916369,
-      "threshold_calib_sensitivity": 0.27757249282055557,
+      "threshold_precision_0.6": 0.7312355821906384,
+      "threshold_calib_sensitivity": 0.27757249282070123,
       "calib": {
         "pr_auc": 0.1363185959135768,
         "roc_auc": 0.7414350577875619,
@@ -23,9 +23,9 @@
         "mcc": 0.12717618982911993,
         "positive_rate": 0.06784660766961652,
         "alert_rate": 0.0855457227138643,
-        "brier": 0.13238094313025575,
-        "log_loss": 0.41543979895718713,
-        "ece": 0.1941961802992541
+        "brier": 0.1323809431303057,
+        "log_loss": 0.4154397989573139,
+        "ece": 0.1941961802993031
       },
       "artifact": "models/baselines/logistic_clf.pkl"
     },
@@ -57,26 +57,26 @@
         "max_depth": null
       },
       "train_rows": 11638,
-      "fit_seconds": 1.5,
-      "threshold": 0.4000626304970207,
+      "fit_seconds": 2.4,
+      "threshold": 0.3526449510694044,
       "rule": "max F1 on walk-forward out-of-fold predictions (Train)",
-      "oof_f1": 0.6058981233243967,
-      "threshold_precision_0.6": 0.4939471786772955,
-      "threshold_calib_sensitivity": 0.22039703355906495,
+      "oof_f1": 0.6076585059635907,
+      "threshold_precision_0.6": 0.4943213351996546,
+      "threshold_calib_sensitivity": 0.21455026758753373,
       "calib": {
-        "pr_auc": 0.12413842100596179,
-        "roc_auc": 0.7245803522289489,
-        "precision": 0.11842105263157894,
-        "recall": 0.1956521739130435,
-        "f1": 0.14754098360655737,
-        "f2": 0.17307692307692307,
-        "balanced_accuracy": 0.5448197578425977,
-        "mcc": 0.07145488335821204,
+        "pr_auc": 0.12508650002337482,
+        "roc_auc": 0.7261626307099615,
+        "precision": 0.12121212121212122,
+        "recall": 0.2608695652173913,
+        "f1": 0.16551724137931034,
+        "f2": 0.21201413427561838,
+        "balanced_accuracy": 0.561605668684645,
+        "mcc": 0.08774679192610697,
         "positive_rate": 0.06784660766961652,
-        "alert_rate": 0.11209439528023599,
-        "brier": 0.09453867418061575,
-        "log_loss": 0.31025153541165307,
-        "ece": 0.09739281851180778
+        "alert_rate": 0.14601769911504425,
+        "brier": 0.09404535912339203,
+        "log_loss": 0.30935435798117966,
+        "ece": 0.09705871338374168
       },
       "artifact": "models/baselines/random_forest_clf.pkl"
     },
@@ -108,12 +108,12 @@
         "C": 0.5
       },
       "train_rows": 11638,
-      "fit_seconds": 10.8,
-      "threshold": 0.2639731300647327,
+      "fit_seconds": 19.5,
+      "threshold": 0.26397314828274215,
       "rule": "max F1 on walk-forward out-of-fold predictions (Train)",
       "oof_f1": 0.5952380952380952,
-      "threshold_precision_0.6": 0.3818414174708605,
-      "threshold_calib_sensitivity": 0.09967349720223408,
+      "threshold_precision_0.6": 0.38184165149394067,
+      "threshold_calib_sensitivity": 0.09967349225446694,
       "calib": {
         "pr_auc": 0.12616132033593283,
         "roc_auc": 0.7207278481012658,
@@ -125,9 +125,9 @@
         "mcc": 0.07657861980123214,
         "positive_rate": 0.06784660766961652,
         "alert_rate": 0.10766961651917405,
-        "brier": 0.08081127771952466,
-        "log_loss": 0.27653847023784967,
-        "ece": 0.05472494730449097
+        "brier": 0.08081127693044007,
+        "log_loss": 0.2765384687966888,
+        "ece": 0.054724947698717205
       },
       "artifact": "models/baselines/svm_rbf_clf.pkl"
     },
@@ -147,15 +147,15 @@
         "monotone": "r_lag_0:1"
       },
       "train_rows": 11638,
-      "fit_seconds": 22.0,
-      "threshold": 0.29294523477887124,
+      "fit_seconds": 40.2,
+      "threshold": 0.29404076953252745,
       "rule": "max F1 on walk-forward out-of-fold predictions (Train)",
       "oof_f1": 0.6115107913669064,
-      "threshold_precision_0.6": 0.30830605437095526,
-      "threshold_calib_sensitivity": 0.08236446322164527,
+      "threshold_precision_0.6": 0.3072145738865105,
+      "threshold_calib_sensitivity": 0.08143001687950209,
       "calib": {
-        "pr_auc": 0.12333647798272424,
-        "roc_auc": 0.7438084755090808,
+        "pr_auc": 0.12332325772344796,
+        "roc_auc": 0.7436708860759493,
         "precision": 0.10666666666666667,
         "recall": 0.17391304347826086,
         "f1": 0.1322314049586777,
@@ -164,9 +164,9 @@
         "mcc": 0.05444028693998195,
         "positive_rate": 0.06784660766961652,
         "alert_rate": 0.11061946902654868,
-        "brier": 0.08345990564433187,
-        "log_loss": 0.27391520739327835,
-        "ece": 0.0676244613080972
+        "brier": 0.08342184858067359,
+        "log_loss": 0.27382619413493015,
+        "ece": 0.06759658666877538
       },
       "artifact": "models/ebm_clf.pkl"
     },
@@ -177,11 +177,11 @@
       "fit_seconds": 0.1,
       "calib": {
         "mae_ratio": 0.2531169112870207,
-        "rmse_ratio": 0.321399300549234,
-        "r2": 0.27437223685782,
-        "mae_rs": 45.557115155303315,
-        "rmse_rs": 64.64179619577338,
-        "mape": 0.28283896123943475,
+        "rmse_ratio": 0.32139930054923405,
+        "r2": 0.27437223685781975,
+        "mae_rs": 45.55711515530331,
+        "rmse_rs": 64.64179619577337,
+        "mape": 0.28283896123943486,
         "smape": 0.24874113884337395,
         "directional_accuracy": 0.5752212389380531,
         "mase": 0.9889150675431574
@@ -212,17 +212,17 @@
         "max_depth": 8
       },
       "train_rows": 11638,
-      "fit_seconds": 4.7,
+      "fit_seconds": 10.0,
       "calib": {
-        "mae_ratio": 0.24729159556600164,
-        "rmse_ratio": 0.317581640892234,
-        "r2": 0.29150822487249106,
-        "mae_rs": 43.6237742386026,
-        "rmse_rs": 63.28148981257923,
-        "mape": 0.2700991925673922,
-        "smape": 0.24299638229129117,
+        "mae_ratio": 0.24729810944767774,
+        "rmse_ratio": 0.31758684446322344,
+        "r2": 0.2914850074255372,
+        "mae_rs": 43.62434725189806,
+        "rmse_rs": 63.28272657530777,
+        "mape": 0.2701083444424116,
+        "smape": 0.2430027837106938,
         "directional_accuracy": 0.5988200589970502,
-        "mase": 0.9661558514148466
+        "mase": 0.9661813008235998
       },
       "artifact": "models/baselines/random_forest_reg.pkl"
     },
@@ -234,15 +234,15 @@
       "train_rows": 11638,
       "fit_seconds": 0.0,
       "calib": {
-        "mae_ratio": 0.2530682056857265,
-        "rmse_ratio": 0.3213440221397228,
-        "r2": 0.2746218210922823,
-        "mae_rs": 45.54374811123406,
+        "mae_ratio": 0.25306820568572647,
+        "rmse_ratio": 0.32134402213972285,
+        "r2": 0.27462182109228195,
+        "mae_rs": 45.54374811123414,
         "rmse_rs": 64.62715836856594,
-        "mape": 0.28276574104684526,
-        "smape": 0.24869423662123535,
+        "mape": 0.28276574104684665,
+        "smape": 0.24869423662123522,
         "directional_accuracy": 0.5737463126843658,
-        "mase": 0.9887247772036117
+        "mase": 0.9887247772036115
       },
       "artifact": "models/baselines/ridge_reg.pkl"
     },
@@ -270,17 +270,17 @@
         "C": 0.5
       },
       "train_rows": 11638,
-      "fit_seconds": 3.3,
+      "fit_seconds": 5.3,
       "calib": {
-        "mae_ratio": 0.24733173754491397,
-        "rmse_ratio": 0.31086234256821843,
-        "r2": 0.32117118803457256,
-        "mae_rs": 44.08108783069718,
-        "rmse_rs": 62.111129763347996,
-        "mape": 0.2720815059082526,
-        "smape": 0.243394287148912,
+        "mae_ratio": 0.24733173754491264,
+        "rmse_ratio": 0.3108623425682165,
+        "r2": 0.3211711880345811,
+        "mae_rs": 44.08108783069731,
+        "rmse_rs": 62.11112976334816,
+        "mape": 0.2720815059082512,
+        "smape": 0.24339428714891076,
         "directional_accuracy": 0.6209439528023599,
-        "mase": 0.9663126841115857
+        "mase": 0.9663126841115804
       },
       "artifact": "models/baselines/svr_rbf_reg.pkl"
     },
@@ -300,17 +300,17 @@
         "monotone": ""
       },
       "train_rows": 11638,
-      "fit_seconds": 4.0,
+      "fit_seconds": 10.0,
       "calib": {
-        "mae_ratio": 0.25006488461760096,
-        "rmse_ratio": 0.3177733538370259,
-        "r2": 0.2906525832100181,
-        "mae_rs": 43.12541012300819,
-        "rmse_rs": 61.65306266128853,
-        "mape": 0.2734070174962501,
-        "smape": 0.2458310241932259,
+        "mae_ratio": 0.25001026592285697,
+        "rmse_ratio": 0.31767364412929777,
+        "r2": 0.2910976660103348,
+        "mae_rs": 43.124005666245715,
+        "rmse_rs": 61.64315552345031,
+        "mape": 0.27331640206124236,
+        "smape": 0.24578098900610293,
         "directional_accuracy": 0.6017699115044248,
-        "mase": 0.9769909525380155
+        "mase": 0.9767775600391609
       },
       "artifact": "models/ebm_reg.pkl"
     }
@@ -318,12 +318,12 @@
   "conformal": {
     "n_calib": 678,
     "q": {
-      "0.2": 0.40084891978509585,
-      "0.1": 0.5249411979569153
+      "0.2": 0.4001783970151473,
+      "0.1": 0.5251786556821114
     },
     "mapie_q": {
-      "0.2": 0.40084891978509585,
-      "0.1": 0.5249411979569153
+      "0.2": 0.4001783970151473,
+      "0.1": 0.5251786556821114
     },
     "holdout_coverage": {
       "0.2": 0.7894736842105263,
@@ -359,7 +359,7 @@
     }
   },
   "model_version": "v2",
-  "git_commit": "a7eb3730075d3aab6bcd05e7111d8076bb32df50",
+  "git_commit": "bd42ac79c7a7879c1a4756613378f9ceda63afcb",
   "data_sha256": "848eac65102e7817ec63c54ce98d49f2fa41308f4ade10aecb10fb2841adff3c",
   "train_period": [
     "2016-08-01",
@@ -426,8 +426,7 @@
     "mlflow": "3.18.0",
     "evidently": "0.7.23",
     "shap": "0.51.0",
-    "fastapi": "0.165.2",
-    "streamlit": "1.68.0"
+    "fastapi": "0.165.2"
   },
   "config": {
     "seed": 42,
@@ -605,9 +604,16 @@
       "max_mase": 1.0,
       "min_calib_coverage_80": 0.7
     },
+    "outlook": {
+      "year": 2027,
+      "window_days": 10,
+      "n_states": 120,
+      "watch_ratio": 1.3
+    },
     "monitoring": {
-      "drift_share": 0.3,
-      "coverage_drop": 0.1
+      "drift_quantile": 0.95,
+      "coverage_drop": 0.1,
+      "pr_auc_margin": 0.02
     },
     "mlflow": {
       "tracking_uri": "mlflow.db",
