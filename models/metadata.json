@@ -6,7 +6,7 @@
         "C": 0.1
       },
       "train_rows": 11638,
-      "fit_seconds": 0.7,
+      "fit_seconds": 0.8,
       "threshold": 0.6746585800195009,
       "rule": "max F1 on walk-forward out-of-fold predictions (Train)",
       "oof_f1": 0.5911949685534591,
@@ -76,7 +76,7 @@
         "alert_rate": 0.14601769911504425,
         "brier": 0.09404535912339204,
         "log_loss": 0.30935435798117966,
-        "ece": 0.09705871338374168
+        "ece": 0.09705871338374167
       },
       "artifact": "models/baselines/random_forest_clf.pkl"
     },
@@ -174,7 +174,7 @@
       "task": "reg",
       "params": {},
       "train_rows": 11638,
-      "fit_seconds": 0.0,
+      "fit_seconds": 0.1,
       "calib": {
         "mae_ratio": 0.2531169112870206,
         "rmse_ratio": 0.321399300549234,
@@ -218,7 +218,7 @@
         "rmse_ratio": 0.31758548758615723,
         "r2": 0.29149106161643046,
         "mae_rs": 43.62404231184699,
-        "rmse_rs": 63.28222501498436,
+        "rmse_rs": 63.28222501498437,
         "mape": 0.2701064014877684,
         "smape": 0.2430006242609678,
         "directional_accuracy": 0.5988200589970502,
@@ -270,7 +270,7 @@
         "C": 0.5
       },
       "train_rows": 11638,
-      "fit_seconds": 4.3,
+      "fit_seconds": 4.4,
       "calib": {
         "mae_ratio": 0.24733173754491397,
         "rmse_ratio": 0.31086234256821954,
@@ -300,7 +300,7 @@
         "monotone": ""
       },
       "train_rows": 11638,
-      "fit_seconds": 6.5,
+      "fit_seconds": 6.6,
       "calib": {
         "mae_ratio": 0.24998679343140068,
         "rmse_ratio": 0.31773632039443583,
@@ -359,7 +359,7 @@
     }
   },
   "model_version": "v2",
-  "git_commit": "b7c1d20176063c3b9ac2550ab1a1f86ebc021426",
+  "git_commit": "4a8b538349c1c268c2fa668ecef8ecd7b922ef95",
   "data_sha256": "848eac65102e7817ec63c54ce98d49f2fa41308f4ade10aecb10fb2841adff3c",
   "train_period": [
     "2016-08-01",
@@ -423,10 +423,10 @@
     "mapie": "1.6.0",
     "pandas": "2.3.3",
     "numpy": "2.4.6",
-    "mlflow": "3.18.1",
+    "mlflow": "3.19.0",
     "evidently": "0.7.23",
     "shap": "0.51.0",
-    "fastapi": "0.168.1"
+    "fastapi": "0.168.3"
   },
   "config": {
     "seed": 42,
